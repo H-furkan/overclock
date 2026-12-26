@@ -2166,7 +2166,7 @@ body.pixel-font #timer-unit{font-size:8px}
 // ════════════════════════════════════════
 // CONSTANTS
 // ════════════════════════════════════════
-const APP_VERSION = '8.0.0';
+const APP_VERSION = '8.0.1';
 const SK = 'overclock_v5';
 const XPGOAL_BASE = 1200;
 const CIRC = 2 * Math.PI * 65;
@@ -2503,6 +2503,7 @@ function defState() {
     questionLog:{},               // {subject: totalCount}
     todos:[],                     // not defteri: [{id,text,done,ut}]
     nick:'', nickUt:0,            // leaderboard takma adı (en yeni ut kazanır)
+    lbBase:null,                  // leaderboard 'tüm zamanlar' başlangıç noktası {at,secs,q,s} — istatistikler etkilenmez
     calEvents:[],                 // takvim: [{id,date,startMin,endMin,title,desc,type,questions,remind,xp,done}]
     books:[],                     // okuma salonu: [{id,title,author,pages,read,summary,color,added}]
     readLog:[],                   // okuma seansları: [{date,bookId,mins,pages,ppm}]
@@ -11663,11 +11664,37 @@ function _lbWeek(weekId){
     ...dates.map(d=>Object.entries((S.subjectLog||{})[d]||{}).map(([n,s])=>[n,0,s]))));
   return Object.assign({ id:weekId, secs:days.reduce((a,b)=>a+b,0), days, subj }, _lbTotals(subj));
 }
+// Bir durumun bugüne kadarki toplamları: süre + ders başına soru (q) ve saniye (s)
+function _lbLifetime(st){
+  const q={}, s={}, add=(m,n,v)=>{ n=_canonSubj(n)||'Genel'; m[n]=(m[n]||0)+(Number(v)||0); };
+  Object.entries(st.questionLog||{}).forEach(([n,v])=>add(q,n,v));
+  Object.values(st.subjectLog||{}).forEach(day=>Object.entries(day||{}).forEach(([n,v])=>add(s,n,v)));
+  return { secs:Number(st.cumFocusSecs)||0, q, s };
+}
 function _lbAll(){
-  const subj=_lbSubjects([].concat(
-    Object.entries(S.questionLog||{}).map(([n,q])=>[n,q,0]),
-    ...Object.values(S.subjectLog||{}).map(m=>Object.entries(m||{}).map(([n,s])=>[n,0,s]))));
-  return Object.assign({ id:'all', secs:Math.round(S.cumFocusSecs||0), days:[], subj }, _lbTotals(subj));
+  const t=_lbLifetime(S), b=S.lbBase||{secs:0,q:{},s:{}}, left=(m,base,n)=>Math.max(0,(m[n]||0)-(base[n]||0));
+  const subj=_lbSubjects(Object.keys(Object.assign({},t.q,t.s)).map(n=>[n,left(t.q,b.q,n),left(t.s,b.s,n)]));
+  return Object.assign({ id:'all', secs:Math.round(Math.max(0,t.secs-b.secs)), days:[], subj }, _lbTotals(subj));
+}
+// Uygulama herkese açılmadan önce tek başına kullanılan hesap, tüm zamanlar tablosunda diğerleriyle aynı yerden
+// başlar: ilk girişte o anki toplamlar başlangıç noktası olur. İstatistik sekmesindeki veriler değişmez.
+function _lbStartFresh(){
+  if(S.lbBase || _sync.uid!==LEGACY_OWNER_UID) return;
+  S.lbBase=Object.assign({ at:Date.now() }, _lbLifetime(S));
+  setTimeout(save, 100);   // _applyRemote'un kısa senkron kilidi bitince buluta da gitsin
+}
+// Başlangıç noktasını henüz görmemiş cihazın (late) eski birikimi sonradan gelirse tabloya sızmasın:
+// toplam ne kadar büyürse başlangıç da o kadar yükselir, own tarafında sonradan kazanılan aynen kalır
+function _lbRaiseBase(base, own, late){
+  const o=_lbLifetime(own), l=_lbLifetime(late);
+  const up=(b,mine,theirs)=>Math.max(b, Math.max(mine,theirs)-Math.max(0,mine-b));
+  const each=k=>Object.fromEntries(Object.keys(Object.assign({},base[k],o[k],l[k])).map(n=>[n,up(base[k][n]||0,o[k][n]||0,l[k][n]||0)]));
+  return { at:base.at, secs:up(base.secs,o.secs,l.secs), q:each('q'), s:each('s') };
+}
+// Aynı sıfırlamanın iki kopyası: bir cihazda yükseltilmişse yüksek olan geçerli
+function _lbMaxBase(a, b){
+  const each=k=>Object.fromEntries(Object.keys(Object.assign({},a[k],b[k])).map(n=>[n,Math.max(a[k][n]||0,b[k][n]||0)]));
+  return { at:a.at, secs:Math.max(a.secs,b.secs), q:each('q'), s:each('s') };
 }
 function _lbDoc(){
   const week=_lbWeek(_weekId(new Date())), prev=_lbWeek(_lbPrevWeekId()), all=_lbAll();
@@ -12040,6 +12067,8 @@ function _mergeIncoming(incoming){
   }catch(e){}
   // ── 🏆 TAKMA AD: en son belirlenen kazanır ──
   if((S.nickUt||0)>=(incoming.nickUt||0)){ merged.nick=S.nick||''; merged.nickUt=S.nickUt||0; }
+  { const a=S.lbBase, b=incoming.lbBase;
+    merged.lbBase = a&&b ? (a.at===b.at?_lbMaxBase(a,b):(a.at>b.at?a:b)) : a ? _lbRaiseBase(a,S,incoming) : b ? _lbRaiseBase(b,incoming,S) : null; }
   // ── 📅 TAKVİM olayları: UNION + mezar taşı (ekleme yankıda silinmez) ──
   try{
     merged.calTombs=[...new Set([].concat(S.calTombs||[], incoming.calTombs||[]).map(String))].slice(-300);
@@ -12272,6 +12301,7 @@ function _onSignedIn(user){
       // Her zaman kümülatif birleştir (saat farkına güvenme). _applyRemote
       // local daha yüksekse merge edip otomatik geri yazar.
       _applyRemote(remote);
+      _lbStartFresh();
     }
     hideSyncing();
     // realtime updates from the other device
