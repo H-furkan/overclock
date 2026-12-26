@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Kişisel veri: yalnızca hesabın sahibi okur/yazar
+    match /users/{uid} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Leaderboard: giriş yapan herkes okur, herkes yalnızca kendi satırını yazar
+    match /leaderboard/{uid} {
+      function validPeriod(p) {
+        return p is map
+          && p.id is string && p.id.size() <= 10
+          && p.points is int && p.points >= 0
+          && p.questions is int && p.questions >= 0
+          && p.secs is int && p.secs >= 0
+          && p.days is list && p.days.size() <= 7
+          && p.subj is list && p.subj.size() <= 40;
+      }
+      function validEntry(d) {
+        return d.keys().hasOnly(['nick', 'nickLower', 'tier', 'streak', 'best', 'weekKey', 'prevKey',
+                                 'allPoints', 'week', 'prev', 'all', 'updatedAt'])
+          && d.nick is string && d.nick.size() >= 2 && d.nick.size() <= 20
+          && d.nickLower is string && d.nickLower.size() <= 40
+          && d.tier is string && d.tier.size() <= 20
+          && d.streak is int && d.best is int
+          && d.weekKey is int && d.prevKey is int
+          && d.allPoints is int && d.allPoints == d.all.points
+          && d.updatedAt == request.time
+          && validPeriod(d.week) && d.week.secs <= 604800
+          && validPeriod(d.prev) && d.prev.secs <= 604800
+          && validPeriod(d.all);
+      }
+
+      allow read: if request.auth != null;
+      allow create, update: if request.auth != null && request.auth.uid == uid && validEntry(request.resource.data);
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}

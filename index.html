@@ -22,11 +22,11 @@ const _manifest={name:"OVERCLOCK // TR-1",short_name:"OVERCLOCK",display:"standa
 ]};
 document.addEventListener('DOMContentLoaded',()=>{const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(_manifest)],{type:'application/json'}));document.head.appendChild(l);});
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Press+Start+2P&family=VT323&family=Audiowide&family=Bungee&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Press+Start+2P&family=VT323&family=Audiowide&family=Bungee&display=swap" rel="stylesheet" crossorigin="anonymous">
 <!-- Cross-device sync (optional — inert until firebase-config.js is filled) -->
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" crossorigin="anonymous"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js" crossorigin="anonymous"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js" crossorigin="anonymous"></script>
 <script src="firebase-config.js"></script>
 <style>
 :root{
@@ -572,17 +572,6 @@ body.anim-paused *{animation-play-state:paused!important}
 .charx-eqchip{display:inline-flex;align-items:center;gap:3px;font-size:8px;letter-spacing:.5px;color:var(--bright);border:1px solid var(--bd2);background:var(--mid);border-radius:10px;padding:2px 8px;margin:2px 3px 2px 0;white-space:nowrap}
 /* ── GYM ── */
 .gym-top{display:grid;grid-template-columns:1fr 2fr;gap:14px;align-items:start}
-.cm-sec{border:1px solid var(--bd);border-radius:9px;background:var(--mid);margin-bottom:8px;overflow:hidden}
-.cm-head{display:flex;align-items:center;gap:10px;padding:10px 12px;cursor:pointer}
-.cm-head:hover{background:rgba(255,255,255,.03)}
-.cm-bar{flex:1;height:5px;background:var(--deep);border-radius:3px;overflow:hidden}
-.cm-bar>div{height:100%;background:linear-gradient(90deg,var(--yellow),var(--green));border-radius:3px}
-.cm-chips{display:none;flex-wrap:wrap;gap:5px;padding:4px 12px 12px}
-.cm-sec.open .cm-chips{display:flex}
-.cm-chip{font-size:9px;letter-spacing:.5px;padding:4px 9px;border-radius:12px;border:1px solid var(--bd);background:var(--deep);color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
-.cm-chip.st1{border-color:#8a7a2a;color:var(--yellow);background:#ffff6608}
-.cm-chip.st2{border-color:var(--green);color:var(--green);background:#8fff8f0d}
-.cm-chip .cm-x{color:var(--red);font-weight:700;margin-left:2px}
 #gym-anatomy .gmus{cursor:pointer}
 #gym-anatomy .gmus:hover{stroke:#ff9e64;stroke-width:.8}
 .gym-bottom{display:grid;grid-template-columns:1.1fr 1fr;gap:14px;align-items:start}
@@ -733,6 +722,62 @@ body.pixel-font #timer-unit{font-size:8px}
 #boost-banner .b-ico{font-size:14px;color:var(--yellow);text-shadow:0 0 8px var(--yellow)}
 #boost-banner .b-txt{flex:1;font-size:9px;color:var(--yellow);letter-spacing:2px;text-transform:uppercase}
 #boost-banner .b-time{font-family:'Orbitron',monospace;font-size:10px;font-weight:700;color:var(--yellow)}
+/* ── NOT DEFTERİ (HQ + ekranın sağına gömülü sekme) ── */
+.todo-list{border-left:2px solid var(--red);margin-top:10px}
+.todo-list:empty{display:none}
+.todo-item{display:flex;align-items:center;border-bottom:1px solid var(--bd)}
+.todo-check{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 10px;background:none;border:none;color:var(--bright);font-size:12px;line-height:1.45;text-align:left;cursor:pointer;overflow-wrap:anywhere}
+.todo-check i{flex-shrink:0;width:15px;height:15px;border:1.5px solid var(--gray);border-radius:3px;font:700 11px/12px 'Share Tech Mono',monospace;text-align:center;color:var(--black)}
+.todo-item.done .todo-check{color:var(--muted);text-decoration:line-through}
+.todo-item.done i{background:var(--green);border-color:var(--green)}
+.todo-del{flex-shrink:0;width:44px;min-height:44px;background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer}
+.todo-empty{font-size:11px;color:var(--muted);line-height:1.6;margin-top:10px}
+#todo-tab{position:fixed;right:0;top:50%;z-index:9940;display:none;flex-direction:column;align-items:center;gap:5px;width:32px;padding:12px 0;transform:translateY(-50%);background:var(--deep);border:1px solid var(--bd2);border-right:none;border-left:2px solid var(--red);border-radius:10px 0 0 10px;color:var(--white);font-size:15px;line-height:1;cursor:pointer}
+#todo-tab.has{display:flex}
+#todo-tab:active{transform:translateY(-50%)}
+#todo-tab b{font-family:'Orbitron',monospace;font-size:12px}
+#todo-panel{position:fixed;right:0;top:50%;z-index:9945;width:min(320px,88vw);max-height:74vh;display:flex;flex-direction:column;padding:12px 14px;background:var(--deep);border:1px solid var(--bd2);border-right:none;border-radius:12px 0 0 12px;box-shadow:0 8px 28px rgba(0,0,0,.65);transform:translate(105%,-50%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.9,.3,1),visibility 0s .28s}
+#todo-panel.open{transform:translate(0,-50%);visibility:visible;transition:transform .28s cubic-bezier(.2,.9,.3,1)}
+#todo-panel .todo-list{overflow-y:auto}
+.todo-title{font-family:'Orbitron',monospace;font-size:13px;font-weight:700;color:var(--white)}
+
+/* ── LEADERBOARD ── */
+.lb-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.lb-nick{font-family:'Orbitron',monospace;font-size:16px;font-weight:700;color:var(--white);overflow-wrap:anywhere}
+.lb-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lb-tab{min-height:44px;background:transparent;border:1px solid var(--bd);border-radius:8px;color:var(--muted);font-size:12px;cursor:pointer}
+.lb-tab.active{border-color:var(--bright);background:var(--dim);color:var(--white)}
+.lb-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px;font-size:14px;color:var(--white)}
+.lb-title small{font-size:11px;color:var(--muted)}
+.lb-row{display:grid;grid-template-columns:26px minmax(0,1fr) 58px 66px 54px;align-items:center;gap:8px;width:100%;min-height:50px;padding:7px 10px;background:transparent;border:none;border-bottom:1px solid var(--bd);border-left:3px solid transparent;color:var(--bright);text-align:left;font-size:12px;cursor:pointer}
+.lb-row.all{grid-template-columns:26px minmax(0,1fr) 78px 70px}
+.lb-row.cols{min-height:0;padding:4px 10px;color:var(--muted);font-size:10px;cursor:default}
+.lb-row.first{border-left-color:var(--yellow);min-height:62px}
+.lb-row.first .lb-who b{font-family:'Orbitron',monospace;font-size:15px;color:var(--yellow)}
+.lb-row.me{background:var(--mid)}
+.lb-rank{font-family:'Orbitron',monospace;color:var(--gray)}
+.lb-who{min-width:0}
+.lb-who b{display:block;color:var(--white);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lb-who small{color:var(--muted);font-size:10px}
+.lb-num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lb-pts{font-family:'Orbitron',monospace;color:var(--white);font-weight:700}
+.lb-days{display:flex;align-items:flex-end;gap:2px;height:26px}
+.lb-days i{flex:1;min-height:2px;background:var(--gray)}
+.lb-days i.now{background:var(--green)}
+.lb-msg{font-size:12px;color:var(--gray);line-height:1.7}
+.lb-points{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;font-size:12px;color:var(--gray)}
+.lb-points b{color:var(--white)}
+#lb-modal{display:none;position:fixed;inset:0;z-index:9990;background:rgba(0,0,0,.88);align-items:center;justify-content:center;padding:16px;animation:ocFadeIn .16s ease-out}
+#lb-card{width:100%;max-width:440px;max-height:88vh;overflow-y:auto;background:var(--deep);border:1px solid var(--bd2);border-radius:12px;padding:16px}
+.lb-sum{display:grid;grid-template-columns:repeat(3,1fr);margin:14px 0;text-align:center;font-size:11px;color:var(--muted)}
+.lb-sum b{display:block;margin-bottom:3px;font-family:'Orbitron',monospace;font-size:17px;color:var(--white)}
+.lb-week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:14px;text-align:center;font-size:10px;color:var(--muted)}
+.lb-week div{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;height:78px}
+.lb-week i{display:block;min-height:2px;background:var(--gray)}
+.lb-subj{display:grid;grid-template-columns:minmax(0,1fr) 54px 66px 54px;gap:8px;padding:8px 0;border-bottom:1px solid var(--bd);font-size:12px;color:var(--bright)}
+.lb-subj.cols{color:var(--muted);font-size:10px}
+#todo-tab:focus-visible,.todo-check:focus-visible,.todo-del:focus-visible,.lb-row:focus-visible,.lb-tab:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){#todo-panel,#todo-panel.open{transition:none}#lb-modal{animation:none}}
 </style>
 </head>
 <body>
@@ -745,6 +790,17 @@ body.pixel-font #timer-unit{font-size:8px}
 <!-- FULLSCREEN TIMER OVERLAY -->
 <!-- MINI TIMER — HQ dışındayken çalışan sayaç köşede yüzer; sürüklenebilir, dokununca tam ekran -->
 <div id="mini-timer" title="Sürükle: köşeye taşı · Dokun: tam ekran"><span id="mini-timer-num">00:00</span></div>
+
+<!-- NOT DEFTERİ: her sekmede ekranın sağına gömülü; basınca kayarak açılır -->
+<button id="todo-tab" type="button" onclick="todoPanel(true)" aria-controls="todo-panel" aria-expanded="false" aria-label="Not defterini aç">📝<b id="todo-tab-count"></b></button>
+<aside id="todo-panel" aria-label="Not defteri">
+  <div class="fbet mb8"><span class="todo-title">Not defteri</span><button class="todo-del" type="button" onclick="todoPanel(false)" aria-label="Not defterini kapat">✕</button></div>
+  <form class="irow" onsubmit="todoAdd(event)">
+    <input class="inp" maxlength="200" placeholder="Yeni not" aria-label="Yeni not">
+    <button class="btn primary">Ekle</button>
+  </form>
+  <div class="todo-list"></div>
+</aside>
 
 <div id="fs-timer">
   <div id="fs-status">● STANDBY</div>
@@ -911,16 +967,17 @@ body.pixel-font #timer-unit{font-size:8px}
   <div style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--bright);letter-spacing:3px">SENKRONLANIYOR…</div>
 </div>
 
-<!-- ERİŞİM KİLİDİ: varsayılan AÇIK; yalnızca izinli hesap girince kapanır (çevrimdışı/atlama yok) -->
+<!-- HESAP EKRANI: giriş yapılana kadar açık; herkes yeni hesap oluşturabilir -->
 <div id="auth-overlay" style="display:flex;position:fixed;inset:0;background:#000;z-index:100000;align-items:center;justify-content:center;padding:24px">
   <div style="width:100%;max-width:340px;background:var(--deep);border:1px solid var(--bd2);padding:22px">
-    <div style="font-family:'Orbitron',monospace;font-size:15px;font-weight:900;color:var(--white);letter-spacing:3px;text-align:center;margin-bottom:18px">🔒 OVERCLOCK</div>
+    <div style="font-family:'Orbitron',monospace;font-size:15px;font-weight:900;color:var(--white);letter-spacing:3px;text-align:center;margin-bottom:18px">OVERCLOCK</div>
     <div class="ilabel" style="margin-bottom:4px">E-POSTA</div>
     <input class="inp" id="auth-email" type="email" autocomplete="username" placeholder="ornek@mail.com" style="margin-bottom:10px">
     <div class="ilabel" style="margin-bottom:4px">ŞİFRE</div>
     <input class="inp" id="auth-pass" type="password" autocomplete="current-password" placeholder="••••••" style="margin-bottom:14px" onkeydown="if(event.key==='Enter')authLogin()">
-    <div id="auth-msg" style="font-size:8px;color:var(--red,#ff6b6b);letter-spacing:1px;min-height:12px;margin-bottom:10px"></div>
-    <button class="btn primary fw" id="auth-login-btn" onclick="authLogin()">↪ GİRİŞ YAP</button>
+    <div id="auth-msg" role="alert" style="font-size:11px;color:var(--red,#ff6b6b);line-height:1.5;min-height:16px;margin-bottom:10px"></div>
+    <button class="btn primary fw mb8" id="auth-login-btn" onclick="authLogin()">↪ GİRİŞ YAP</button>
+    <button class="btn fw" id="auth-register-btn" onclick="authRegister()">＋ YENİ HESAP OLUŞTUR</button>
   </div>
 </div>
 
@@ -944,12 +1001,10 @@ body.pixel-font #timer-unit{font-size:8px}
   <button class="navitem" onclick="goTab(this,'reading')">📚 OKUMA SALONU</button>
   <button class="navitem" onclick="goTab(this,'gym')">🏋 GYM</button>
   <button class="navitem" onclick="goTab(this,'exam')">📝 NET TAKİP</button>
-  <button class="navitem" onclick="goTab(this,'bank')">🏦 SORU BANKASI</button>
   <button class="navitem" onclick="goTab(this,'tree')">🌳 DENEME AĞACI</button>
   <button class="navitem" onclick="goTab(this,'concept')">📔 KAVRAM SÖZLÜĞÜ</button>
-  <button class="navitem" onclick="goTab(this,'currmap')">🗺 MÜFREDAT</button>
-  <button class="navitem" onclick="goTab(this,'srs')">🧠 ARALIKLI TEKRAR</button>
   <button class="navitem" onclick="goTab(this,'stats')">📊 İSTATİSTİK</button>
+  <button class="navitem" onclick="goTab(this,'leaderboard')">🏆 LEADERBOARD</button>
   <button class="navitem" onclick="goTab(this,'character')">🧬 CHARACTER</button>
   <button class="navitem" onclick="goTab(this,'shop')">📦 MARKET</button>
   <button class="navitem" onclick="goTab(this,'log')">🗒 LOG</button>
@@ -1063,6 +1118,17 @@ body.pixel-font #timer-unit{font-size:8px}
   <!-- Bugünün takvim programı (sayacın altında) -->
   <div class="block" id="hq-cal-tasks" style="display:none"></div>
 
+  <!-- NOT DEFTERİ: buraya eklenenler her sekmede sağdaki gömülü sekmeden de açılır -->
+  <div class="block">
+    <div class="blabel">■ Not defteri</div>
+    <form class="irow" onsubmit="todoAdd(event)">
+      <input class="inp" id="todo-inp" maxlength="200" placeholder="Yapılacak bir şey yaz" aria-label="Yeni not">
+      <button class="btn primary">Ekle</button>
+    </form>
+    <div class="todo-list"></div>
+    <div class="todo-empty">Eklediğin notlar hangi sekmede olursan ol ekranın sağında durur.</div>
+  </div>
+
   <!-- DAVET EDİLEN BOSS — yalnızca Market'ten "Boss Daveti" alınınca görünür -->
   <div id="boss-panel" style="display:none">
     <span id="boss-tag">DAVET EDİLEN BOSS</span>
@@ -1094,23 +1160,6 @@ body.pixel-font #timer-unit{font-size:8px}
 </div>
 
 <!-- ══════════ PAGE: OKUMA SALONU ══════════ -->
-<div id="page-currmap" class="page">
-  <div class="block">
-    <div class="fbet mb8">
-      <div class="blabel" style="margin-bottom:0;border-bottom:none;padding-bottom:0">🗺 Müfredat Haritası</div>
-      <div style="display:flex;gap:6px;align-items:center">
-        <span id="cm-total" style="font-size:9px;color:var(--bright);letter-spacing:1px;font-family:Orbitron,monospace"></span>
-        <button class="btn" style="min-height:24px;padding:2px 10px;font-size:8px" id="cm-edit-btn" onclick="cmEditToggle()">✎ DÜZENLE</button>
-      </div>
-    </div>
-    <div style="font-size:8px;color:var(--muted);letter-spacing:1px;line-height:1.7;margin-bottom:10px">
-      Konuya dokun: <span style="color:var(--muted)">⚪ görmedim</span> → <span style="color:var(--yellow)">🟡 gördüm</span> → <span style="color:var(--green)">🟢 sağlam</span>.
-      <span style="color:var(--red)">🔻</span> = Deneme Ağacı'nda düzeltilmemiş yanlışın var.
-    </div>
-    <div id="cm-list"></div>
-  </div>
-</div>
-
 <div id="page-reading" class="page">
   <div class="block">
     <div class="fbet mb8">
@@ -1881,28 +1930,47 @@ body.pixel-font #timer-unit{font-size:8px}
 
 </div>
 
-<!-- ══════════ PAGE: SORU BANKASI ══════════ -->
-<div id="page-bank" class="page">
-  <div class="block" style="text-align:center">
-    <div style="font-size:8px;color:var(--muted);letter-spacing:3px;text-transform:uppercase;margin-bottom:4px">🏦 SORU BANKASI · BAKİYE</div>
-    <div id="bank-balance" style="font-family:'Orbitron',monospace;font-size:34px;font-weight:900;color:var(--green);line-height:1.1">0,00 TL</div>
-    <div id="bank-xp-note" style="font-size:8px;color:var(--muted);letter-spacing:1px;margin-top:4px"></div>
-    <div style="font-size:8px;color:var(--dim);letter-spacing:1px;line-height:1.7;margin-top:8px">Her çözülen soru <b style="color:var(--bright)">1 kuruş</b>. Deneme neti: 100–105 → 1000₺ · 105–110 → 2500₺ · 110+ → 5000₺. &nbsp; <b style="color:var(--bright)">1 kuruş = 100 XP</b>.</div>
+<!-- ══════════ PAGE: LEADERBOARD ══════════ -->
+<div id="page-leaderboard" class="page">
+  <div class="block" id="lb-gate" style="display:none">
+    <div class="lb-title">Takma adını belirle</div>
+    <p class="lb-msg" style="margin-bottom:12px">Leaderboard'da bu adla görünürsün. İstediğin zaman değiştirebilirsin. Çalışma saatlerin, puanların ve ders bazında soru sayıların diğer kullanıcılara açık olur.</p>
+    <form class="irow" onsubmit="lbSaveNick(event)">
+      <input class="inp" id="lb-nick-inp" minlength="2" maxlength="20" placeholder="Takma ad" aria-label="Takma ad" autocomplete="off">
+      <button class="btn primary" id="lb-nick-btn">Kaydet</button>
+    </form>
+    <div id="lb-nick-msg" role="alert" class="lb-msg" style="color:var(--red);margin-top:8px"></div>
+    <button class="btn fw mt8" id="lb-nick-cancel" onclick="lbEditNick(false)">Vazgeç</button>
   </div>
-  <div class="block">
-    <div class="blabel">■ İşlemler</div>
-    <div style="display:flex;gap:6px">
-      <button class="btn primary" style="flex:1;flex-direction:column;gap:2px;padding:8px 4px;font-size:8px;line-height:1.3" onclick="bankToXP(event)"><span style="font-size:16px">💸</span>XP'YE AKTAR</button>
-      <button class="btn" style="flex:1;flex-direction:column;gap:2px;padding:8px 4px;font-size:8px;line-height:1.3" onclick="xpToBank(event)"><span style="font-size:16px">🏦</span>XP'DEN AL</button>
-      <button class="btn" style="flex:1;flex-direction:column;gap:2px;padding:8px 4px;font-size:8px;line-height:1.3;border-color:var(--yellow);color:var(--yellow)" onclick="bankWithdraw(event)"><span style="font-size:16px">💵</span>PARA ÇEK</button>
+  <div id="lb-main" style="display:none">
+    <div class="block">
+      <div class="lb-head">
+        <span class="lb-nick" id="lb-my-nick"></span>
+        <span style="display:flex;gap:6px;flex-shrink:0">
+          <button class="btn" onclick="lbEditNick(true)">Adı değiştir</button>
+          <button class="btn" onclick="renderLeaderboard(true)" aria-label="Yenile" title="Yenile">↻</button>
+        </span>
+      </div>
+      <div class="lb-tabs">
+        <button class="lb-tab active" id="lb-tab-week" onclick="lbTab('week')">Haftalık</button>
+        <button class="lb-tab" id="lb-tab-all" onclick="lbTab('all')">Tüm zamanlar</button>
+      </div>
+    </div>
+    <div id="lb-body"></div>
+    <div class="block">
+      <div class="lb-title">Soru başına puan</div>
+      <div class="lb-points">
+        <span>TYT ve AYT Matematik, Geometri</span><b>4</b>
+        <span>AYT Fizik, AYT Kimya</span><b>3</b>
+        <span>AYT Biyoloji, TYT Fizik, TYT Kimya</span><b>2</b>
+        <span>TYT Biyoloji, Dilbilgisi, Paragraf, sosyal dersleri ve diğerleri</span><b>1</b>
+      </div>
     </div>
   </div>
-  <div class="block">
-    <div class="blabel">■ Hesap Aktiviteleri</div>
-    <div id="bank-log"></div>
-    <div id="bank-log-empty" style="font-size:10px;color:var(--dim);letter-spacing:1px;padding:12px 0">Henüz işlem yok. Soru çöz / deneme gir → bakiye birikir.</div>
-  </div>
 </div>
+
+<!-- LEADERBOARD PROFİL -->
+<div id="lb-modal" role="dialog" aria-modal="true" aria-label="Profil" onclick="if(event.target===this)lbCloseProfile()"><div id="lb-card"></div></div>
 
 <!-- ══════════ PAGE: DENEME AĞACI ══════════ -->
 <div id="page-tree" class="page">
@@ -1936,30 +2004,6 @@ body.pixel-font #timer-unit{font-size:8px}
 <!-- KAVRAM OYUN OVERLAY -->
 <div id="concept-game" style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.92);flex-direction:column;align-items:center;justify-content:center;padding:16px">
   <div id="cg-inner" style="width:100%;max-width:460px"></div>
-</div>
-
-<!-- ══════════ PAGE: ARALIKLI TEKRAR (SM-2) ══════════ -->
-<div id="page-srs" class="page">
-  <div class="block">
-    <div class="blabel">■ Aralıklı Tekrar — Konu Ekle</div>
-    <div style="font-size:8px;color:var(--muted);letter-spacing:1px;line-height:1.7;margin-bottom:10px">
-      Çalıştığın konuyu ekle; sistem bilimsel aralıklı tekrar (SM-2) ile tekrar günlerini kendisi planlar (1 gün → 6 gün → giderek açılan aralıklar). Tekrar günü gelince burada ve HQ'da çıkar. Her tekrarda ne kadar hatırladığını işaretle — sistem sonraki günü ayarlar. İyi hatırladıkça aralık uzar, unuttukça sıfırlanır.
-    </div>
-    <div class="irow">
-      <input class="inp" id="sr-topic" placeholder="Örn: AYT Mat — Türev kuralları" onkeydown="if(event.key==='Enter')srAdd()">
-      <button class="btn primary" onclick="srAdd()">+ EKLE</button>
-    </div>
-  </div>
-  <div class="block">
-    <div class="blabel">■ Bugün Tekrar — <span id="sr-due-count" style="color:var(--bright)">0</span></div>
-    <div id="sr-due-list"></div>
-    <div id="sr-due-empty" style="font-size:10px;color:var(--dim);letter-spacing:1px;padding:10px 0">Bugün tekrar edilecek konu yok. 👌</div>
-  </div>
-  <div class="block">
-    <div class="blabel">■ Tüm Konular</div>
-    <div id="sr-all-list"></div>
-    <div id="sr-all-empty" style="font-size:10px;color:var(--dim);letter-spacing:1px;padding:10px 0">Henüz konu eklenmedi.</div>
-  </div>
 </div>
 
 <div id="page-log" class="page">
@@ -1998,11 +2042,6 @@ body.pixel-font #timer-unit{font-size:8px}
 
 <!-- ══════════ PAGE: SETTINGS ══════════ -->
 <div id="page-settings" class="page">
-  <div class="block">
-    <div class="blabel">■ Ders Zorluk Katsayıları</div>
-    <div style="font-size:8px;color:var(--muted);letter-spacing:1px;line-height:1.6;margin-bottom:10px">Seans sonu puanı = çözülen soru × katsayı. İdeal çalışma süresi hesabını etkiler. Zor dersler daha yüksek olsun.</div>
-    <div id="coeff-editor"></div>
-  </div>
   <div class="block">
     <div class="blabel">■ Sistem Ayarları</div>
     <div class="ssec">
@@ -2066,7 +2105,7 @@ body.pixel-font #timer-unit{font-size:8px}
     </div>
     <div class="ssec" style="border-bottom:none;text-align:center;padding-top:10px">
       <div style="font-size:10px;color:var(--bright);letter-spacing:1px">Created by Mehmet Hakan Horoz</div>
-      <div style="font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:4px">OVERCLOCK v7.98.0</div>
+      <div id="app-ver" style="font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:4px"></div>
     </div>
   </div>
 </div>
@@ -2127,6 +2166,7 @@ body.pixel-font #timer-unit{font-size:8px}
 // ════════════════════════════════════════
 // CONSTANTS
 // ════════════════════════════════════════
+const APP_VERSION = '8.0.0';
 const SK = 'overclock_v5';
 const XPGOAL_BASE = 1200;
 const CIRC = 2 * Math.PI * 65;
@@ -2225,8 +2265,6 @@ const BADGES = [
   {id:'focus50h',   icon:'⏳', name:'DERİN KAZICI',    desc:'Toplam 50 saat odak',      type:'permanent', trig:'auto'},
   {id:'focus200h',  icon:'🗿', name:'ZAMAN LORDU',     desc:'Toplam 200 saat odak',     type:'permanent', trig:'auto'},
   {id:'tree10',     icon:'🌳', name:'BUDAYICI',        desc:'10 yanlış konuyu düzelt',  type:'permanent', trig:'auto'},
-  {id:'sr20',       icon:'🧠', name:'HAFIZA MİMARI',   desc:'20 konuyu tekrara ekle',   type:'permanent', trig:'auto'},
-  {id:'bank100',    icon:'🏦', name:'YATIRIMCI',       desc:'Bankada 100 TL biriktir',  type:'permanent', trig:'auto'},
   // v7.27 — Alışkanlık ağacı
   {id:'habit3',     icon:'🌱', name:'FİLİZ',           desc:'3 gün üst üste habit',     type:'permanent', trig:'auto'},
   {id:'habit60',    icon:'🛡️', name:'DEMİR RUTİN',     desc:'60 gün üst üste habit',    type:'permanent', trig:'auto'},
@@ -2238,7 +2276,6 @@ const BADGES = [
   {id:'triad',    icon:'⚖️', name:'GÜNLÜK ÜÇLÜ',   desc:'Bugün Mat + Fen + Türkçe (her biri ≥5dk)', type:'daily', trig:'auto'},
   {id:'interday', icon:'🔀', name:'INTERLEAVING',  desc:'Bugün 4+ ders, her biri ≥50dk', type:'daily', trig:'auto'},
   {id:'interday5',icon:'🌈', name:'TAM SPEKTRUM',  desc:'Bugün 5+ ders, her biri ≥50dk', type:'daily', trig:'auto'},
-  {id:'srclear',  icon:'🧹', name:'KUYRUK TEMİZ',  desc:'Bugün SR tekrar kuyruğunu sıfırla', type:'daily', trig:'auto'},
   {id:'tripcrown',icon:'👑', name:'TAM FORM',      desc:'Aynı gün: uyku hedefi + antrenman + 300 soru', type:'daily', trig:'auto'},
   // v7.81 — Başarımlar (permanent)
   {id:'fw5',      icon:'🌙', name:'23:00 FIREWALL', desc:'5 gün üst üste 23:00 öncesi yat', type:'permanent', trig:'auto'},
@@ -2248,8 +2285,6 @@ const BADGES = [
   {id:'riser7',   icon:'🐦', name:'ERKEN KUŞ',     desc:'7 gün üst üste 08:00 öncesi başla', type:'permanent', trig:'auto'},
   {id:'recovsleep',icon:'💤',name:'TOPARLANMA UYKUSU',desc:'Antrenman günü gecesi 8+ saat uyu', type:'permanent', trig:'auto'},
   {id:'mover10',  icon:'🏃', name:'DÜZENLİ HAREKET',desc:'10 gün üst üste egzersiz', type:'permanent', trig:'auto'},
-  {id:'srstreak7',icon:'🧠', name:'TEKRAR RİTMİ',  desc:'7 gün üst üste SR tekrarı', type:'permanent', trig:'auto'},
-  {id:'srstreak30',icon:'🧩',name:'HAFIZA KİLİDİ', desc:'30 gün üst üste SR tekrarı', type:'permanent', trig:'auto'},
   {id:'intermaster10',icon:'🎚️',name:'HARMANLAYICI',desc:'10 Interleaving günü', type:'permanent', trig:'auto'},
   {id:'intermaster30',icon:'🎛️',name:'HARMAN USTASI',desc:'30 Interleaving günü', type:'permanent', trig:'auto'},
   {id:'anka1',    icon:'🐣', name:'ANKA I',        desc:'Düşüşün ertesinde 3 saat çalış (1. geri dönüş)', type:'permanent', trig:'auto'},
@@ -2445,7 +2480,7 @@ function defState() {
     bossAggroLastHit:null,        // ms timestamp of last boss aggression damage
     // ── NEW v6: SHOP / INVENTORY ──
     spentXp:0,                    // total XP spent in shop
-    bankCreditXp:0,               // v7.95: bankadan aktarılan XP — harcanabilir bakiyeye katılır ama tier/level/günlük bara SAYILMAZ
+    bankCreditXp:0,               // kaldırılan Soru Bankası'ndan aktarılmış XP — harcanabilir bakiyeye katılır, tier/level'a SAYILMAZ
     streakProtectors:0,           // türetilmiş bakiye = bought - used (gösterim/uyumluluk)
     streakProtBought:0,           // toplam alınan koruyucu (monoton — sync max-merge)
     streakProtUsed:0,             // toplam tüketilen koruyucu (monoton — sync max-merge)
@@ -2461,26 +2496,22 @@ function defState() {
     _updatedAt:0,                 // ms of last local change pushed to cloud
     // ── NEW v7: EXAM / NET TRACKING ──
     exams:[],                     // [{id,date,type,name,nets:{},total,wrongTopics:[normKey]}]
-    srDoneDays:[], waterGoalDays:[], zeroDays:[], earlyDays:[], interDays:[],   // v7.81 başarım günlük-geçmişleri
+    waterGoalDays:[], zeroDays:[], earlyDays:[], interDays:[],   // v7.81 başarım günlük-geçmişleri
     concepts:{}, conceptScores:[],   // v7.91 kavram sözlüğü kartları + minigame skorları
     comebackCount:0, _ankaLastBroken:null,
     topicProgress:{},             // (deprecated v7.5)
     questionLog:{},               // {subject: totalCount}
-    // ── SORU BANKASI (para) ── bakiye = earned - spent (kuruş), ikisi monoton (sync-güvenli)
-    bankEarnedKurus:0,            // toplam kazanılan kuruş (soru + deneme + XP'den aktarım)
-    bankSpentKurus:0,             // toplam çekilen kuruş (XP hesabına aktarım)
-    bankLog:[],                   // [{t,date,type,text,delta}] — hesap aktiviteleri
+    todos:[],                     // not defteri: [{id,text,done,ut}]
+    nick:'', nickUt:0,            // leaderboard takma adı (en yeni ut kazanır)
     calEvents:[],                 // takvim: [{id,date,startMin,endMin,title,desc,type,questions,remind,xp,done}]
     books:[],                     // okuma salonu: [{id,title,author,pages,read,summary,color,added}]
     readLog:[],                   // okuma seansları: [{date,bookId,mins,pages,ppm}]
     readGoal:0,                   // günlük sayfa hedefi (0 = kapalı) — grafikte sarı kesikli baraj
     savedColors:[],               // renk seçici favorileri (hex listesi, senkronlu)
     netGoal:{TYT:0,AYT:0},        // net trend grafiği hedef barajı (🎯)
-    currMap:null,                 // 🗺 müfredat haritası {ders:[{n,st}]} — ilk açılışta tohumdan kurulur
     gym:{ mpEarned:0, mpSpent:0, exercises:[], ownedItems:[], titles:[], badges:[], depot:{}, exLib:[], buffs:{}, _roomGone:true },   // GYM — izole MP ekonomisi
     // ── VERİMLİLİK / İDEAL SÜRE (soru-bazlı) ──
     sessionType:'soru',           // son seçilen seans tipi: 'soru' | 'konu'
-    subjectCoeff:{},              // ders → zorluk katsayısı (boşsa _DEF_COEFF kullanılır)
     prodSessions:[],              // soru seansları: {date, subject, durationMin, questions, points}
     _pendingQ:null,               // arkaplanda biten seansın soru promptu: {durationMin, subject}
     // ── NEW v7.5: ECONOMY / ECONOMY / REST DAYS / DAY MARKS ──
@@ -2494,7 +2525,6 @@ function defState() {
     restDayActiveDate:null,       // if === today() → rest mode UI is active
     lastBrokenStreak:null,        // {value,brokenOn,missedDate} — Forgive&Forget geri yükler
     wrongTopics:{},               // {normKey: {name,level,target,solved,fixed,history,lastSeenExam}}
-    srItems:[],                   // aralıklı tekrar (SM-2): {id,topic,ease,interval,reps,lapses,due,created,last}
     weeklyReports:{},             // {weekId(Pazartesi tarihi): rapor} — Pazar akşamı belirir, hafta-seçmeli arşiv
     lastWeeklyReportShown:null,   // en son gösterilen haftalık rapor weekId'si
     topicInsurances:0,            // Konu Sigortası stock (sink)
@@ -2524,7 +2554,12 @@ let S = defState();
 // ════════════════════════════════════════
 let _saveErrShown = false;
 let _ocRev=0;   // v7.51.1: sekme/pencere yarışı nöbetçisi
+// Cihazdaki verinin hangi hesaba ait olduğu (herkes kaydolabildiği için aynı cihazda birden çok hesap olabilir)
+const _OWNER_KEY='oc_owner';
+function _storedOwner(){ try{ return localStorage.getItem(_OWNER_KEY)||''; }catch(e){ return ''; } }
+let _owner=_storedOwner();
 function save() {
+  if(_storedOwner()!==_owner){ location.reload(); return; }   // başka sekmede hesap değişti → bu hesabın verisini diğerinin üstüne yazma
   try {
     // Başka bir sekme/webview bizden sonra yazdıysa: onun kayıtlarını EZME — önce birleş (union)
     const diskRev=parseInt(localStorage.getItem('oc_rev'))||0;
@@ -2800,7 +2835,6 @@ function goTab(btn, name) {
   g('content').scrollTop=0;
   // STATS tab: canvas needs a real size before drawing — defer
   if (name === 'stats') setTimeout(()=>{ try{ renderStats(); }catch(e){} }, 40);
-  if (name === 'currmap') setTimeout(()=>{ try{ renderCurrMap(); }catch(e){} }, 20);
   // HABITS tab: charts need layout
   if (name === 'habits') setTimeout(()=>{ try{ renderHabitCharts(); drawCalendar(_calHabitId); }catch(e){} }, 40);
   // SHOP tab
@@ -2809,8 +2843,7 @@ function goTab(btn, name) {
   if (name === 'exam') setTimeout(()=>{ try{ renderExam(); }catch(e){} }, 40);
   if (name === 'tree') setTimeout(()=>{ try{ renderTree(); }catch(e){} }, 20);
   if (name === 'concept') setTimeout(()=>{ try{ renderConcepts(); }catch(e){} }, 20);
-  if (name === 'srs') setTimeout(()=>{ try{ renderSrs(); }catch(e){} }, 20);
-  if (name === 'bank') setTimeout(()=>{ try{ renderBank(); }catch(e){} }, 20);
+  if (name === 'leaderboard') setTimeout(()=>renderLeaderboard(), 20);
   if (name === 'calendar') setTimeout(()=>{ try{ renderCalendar(); }catch(e){} }, 20);
   if (name === 'reading') setTimeout(()=>{ try{ renderReading(); }catch(e){} }, 20);
   if (name === 'gym') setTimeout(()=>{ try{ renderGym(); }catch(e){} }, 20);
@@ -2867,6 +2900,7 @@ async function exportData(){
 function _maybeAutoBackup(){
   try{
     const last=parseInt(localStorage.getItem('oc_backup_at'))||0;
+    if(!last){ localStorage.setItem('oc_backup_at', String(Date.now())); return; }   // yeni cihaz: ilk açılışta boş yedek indirme
     if(Date.now()-last < 7*86400000) return;
     try{
       const payload={ app:'overclock', v:7, exportedAt:new Date().toISOString(), auto:true, data:S };
@@ -3312,7 +3346,7 @@ document.addEventListener('visibilitychange', function(){
     try{ save(); }catch(e){}   // 🛟 kaza koruması: arka plana düşerken son durumu yaz
     // going to background: make sure the OS-level alerts are armed
     if (timerRunning && timerEndAt){ scheduleTimerNotification(); showOngoingTimerNotif(); }
-    scheduleBossNotification(); try{ scheduleSrsNotification(); scheduleHabitReminders(); scheduleCalendarReminders(); }catch(e){}
+    scheduleBossNotification(); try{ scheduleHabitReminders(); scheduleCalendarReminders(); }catch(e){}
     return;
   }
   // back in foreground
@@ -3336,7 +3370,7 @@ document.addEventListener('visibilitychange', function(){
 // extra safety: arm alerts right before the page is frozen/hidden on Android
 ['pagehide','freeze','blur'].forEach(ev=>window.addEventListener(ev,function(){
   if (timerRunning && timerEndAt){ scheduleTimerNotification(); showOngoingTimerNotif(); }
-  scheduleBossNotification(); try{ scheduleSrsNotification(); scheduleHabitReminders(); scheduleCalendarReminders(); }catch(e){}
+  scheduleBossNotification(); try{ scheduleHabitReminders(); scheduleCalendarReminders(); }catch(e){}
 }));
 
 // ════════════════════════════════════════
@@ -3481,6 +3515,12 @@ function _showQModal(data){
   m.style.display='flex';
   setTimeout(()=>{ try{ g('q-modal-count').focus(); }catch(e){} }, 60);
 }
+// Son 300 kayıt + bu ve geçen haftanın TAMAMI kalır (leaderboard haftalık puanları bu kayıtlardan hesaplanır)
+function _trimSessions(list){
+  if(list.length<=300) return list;
+  const from=_lbPrevWeekId(), firstKept=list.length-300;
+  return list.filter((p,i)=>i>=firstKept || p.date>=from);
+}
 function qModalSubmit(){
   const n = parseInt((g('q-modal-count')||{}).value);
   const m=g('q-modal'); if(m) m.style.display='none';
@@ -3496,17 +3536,16 @@ function qModalSubmit(){
   S.prodSessions = S.prodSessions||[];
   const _sid='q'+Date.now();
   S.prodSessions.push({ sid:_sid, date: today(), subject: subj, durationMin: _qCtx.durationMin, questions: n, points: pts, breakMin: breakMin, hr:(typeof _sessStartHour==='number'?_sessStartHour:new Date().getHours()) });
-  if(S.prodSessions.length>300) S.prodSessions = S.prodSessions.slice(-300);
-  bankEarn(n, 'soru', n+' soru çözüldü ('+subj+')');   // her soru 1 kuruş → soru bankası
+  S.prodSessions = _trimSessions(S.prodSessions);
   _checkQBadges();
   if(_dayQuestions(today())>=300) earnBadge('korn');
   S._pendingQ=null; _qCtx=null; save();
-  try{ renderQuestionStats(); renderIdealDuration(); renderBank(); }catch(e){}
+  try{ renderQuestionStats(); renderIdealDuration(); }catch(e){}
   try{ const qt=g('q-today'); if(qt) qt.textContent=_dayQuestions(today()); }catch(e){}
-  notify('✓ '+n+' soru kaydedildi (+'+pts+' puan · +'+n+' kr)');
+  notify('✓ '+n+' soru kaydedildi (+'+pts+' puan)');
   addLog('Seans sonu: '+n+' soru ('+subj+', '+pts+' puan) ⟦qedit:'+_sid+'⟧');
 }
-// ✎ Seans soru kaydını düzenle (log'dan): ders + adet → istatistik, banka, ideal süre senkron güncellenir
+// ✎ Seans soru kaydını düzenle (log'dan): ders + adet → istatistik, ideal süre senkron güncellenir
 // 🔬 SORU(BUGÜN) teşhis popup'ı — sayaç ile kayıtlar arasında uyuşmazlık avı
 function qTodayDebug(ev){
   if(ev) ev.stopPropagation();
@@ -3580,17 +3619,13 @@ function qEditSave(sid){
   rec.subject=newSubj; rec.questions=newN;
   rec.points=Math.round(newN*_coeff(newSubj));
   rec.ut=Date.now();   // merge'de düzenlenmiş hali kazansın
-  // 3) banka: fark kadar düzeltme (monoton sayaçlara uygun)
-  const dk=newN-oldN;
-  if(dk>0) bankEarn(dk,'soru','Kayıt düzeltme: +'+dk+' soru ('+newSubj+')');
-  else if(dk<0){ S.bankSpentKurus=(S.bankSpentKurus||0)+(-dk); _bankLogAdd('duzeltme','Kayıt düzeltme: '+dk+' soru ('+newSubj+')',dk); }
-  // 4) log satırını güncelle (marker korunur → tekrar düzenlenebilir)
+  // 3) log satırını güncelle (marker korunur → tekrar düzenlenebilir)
   const le=(S.logEntries||[]).find(e=>e.msg && e.msg.includes('⟦qedit:'+sid+'⟧'));
   if(le) le.msg='Seans sonu: '+newN+' soru ('+newSubj+', '+rec.points+' puan) · düzenlendi ⟦qedit:'+sid+'⟧';
   g('qedit-pop').style.display='none';
   save();
   try{ if(_dayQuestions(today())>=300) earnBadge('korn'); }catch(e){}
-  try{ renderQuestionStats(); renderIdealDuration(); renderBank(); renderLog(); }catch(e){}
+  try{ renderQuestionStats(); renderIdealDuration(); renderLog(); }catch(e){}
   try{ const qt=g('q-today'); if(qt) qt.textContent=_dayQuestions(today()); }catch(e){}
   notify('✎ Kayıt güncellendi: '+newN+' soru · '+newSubj);
   }
@@ -3602,8 +3637,7 @@ function _checkPendingQ(){ if(S._pendingQ && !document.hidden && !_qCtx){ _showQ
 // Böylece uzun seanslar için gereken ekstra mola da hesaba katılır: çok mola isteyen
 // bir süre, saf odak/saat yüksek olsa bile duvar-saati verimliliğinde cezalanır.
 function _sessTotalMin(s){ return (s.durationMin||0) + (s.breakMin||0); }
-// Puan CANLI hesaplanır: soru × güncel katsayı (eski hatalı 'points' kayıtları ve
-// sonradan değiştirilen katsayılar otomatik düzelir)
+// Puan CANLI hesaplanır: soru × ders puanı (eski katsayılarla yazılmış 'points' kayıtları otomatik düzelir)
 function _sessPts(s){ return Math.round((s.questions||0) * _coeff(s.subject)); }
 function _sessRate(s){ const tot=_sessTotalMin(s); return tot>0 ? _sessPts(s)/(tot/60) : 0; }
 // Kayıt oluşturulma zamanı: sid 'q<ms>' damgası; eski kayıtlarda gün başlangıcı
@@ -3686,65 +3720,11 @@ function renderIdealDuration(){
     '<div style="font-size:8px;color:var(--bright);letter-spacing:.5px;line-height:1.6;margin-bottom:8px">'+towardTxt+'</div>'+
     '<div style="font-size:8px;color:var(--muted);letter-spacing:1px;margin-bottom:6px">İdeal = verimli kalabildiğin en uzun süre ('+r.n+' soru-seansı). Verim artık <b style="color:var(--bright)">mola dahil</b> (puan / odak+mola saati) — çok mola isteyen süreler cezalanır. Ort. mola/seans: '+((r.avgBrk||0).toFixed(0))+' dk. Süreye göre verimin:</div>'+rows;
 }
-// Ders katsayı editörü (Ayarlar)
-function renderCoeffEditor(){
-  const el=g('coeff-editor'); if(!el) return;
-  el.innerHTML=STUDY_SUBJECTS.map(s=>
-    '<div class="fbet" style="margin-bottom:6px"><span style="font-size:9px;color:var(--gray)">'+s+'</span>'+
-    '<input class="inp" style="max-width:70px" type="number" min="0.5" max="10" step="0.5" value="'+_coeff(s)+'" onchange="setCoeff(\''+s.replace(/'/g,"\\'")+'\', this.value)"></div>'
-  ).join('');
-}
-function setCoeff(subject, val){ const v=parseFloat(val); if(!(v>0)) return; S.subjectCoeff=S.subjectCoeff||{}; S.subjectCoeff[subject]=v; save(); }
-
-// ════════════════════════════════════════
-// SORU BANKASI (para) — 1 soru = 1 kuruş, 1 kuruş = 100 XP
-// ════════════════════════════════════════
-function _bankKurus(){ return Math.max(0, (S.bankEarnedKurus||0) - (S.bankSpentKurus||0)); }
-function _fmtTL(k){ return (k/100).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2})+' TL'; }
-function _bankLogAdd(type,text,delta){ S.bankLog=S.bankLog||[]; S.bankLog.unshift({t:nowStr(),date:today(),type,text,delta}); if(S.bankLog.length>200) S.bankLog=S.bankLog.slice(0,200); }
-function bankEarn(kurus,type,text){ if(!(kurus>0)) return; S.bankEarnedKurus=(S.bankEarnedKurus||0)+Math.round(kurus); _bankLogAdd(type,text,+Math.round(kurus)); try{ if(S.bankEarnedKurus>=10000) earnBadge('bank100'); }catch(e){} }
 function _checkQBadges(){
   try{ const tot=Object.values(S.questionLog||{}).reduce((a,b)=>a+(b||0),0);
     if(tot>=500) earnBadge('q500');
     if(tot>=2000) earnBadge('q2000');
   }catch(e){}
-}
-function _examNetRewardKurus(total){ if(total>=110) return 5000*100; if(total>=105) return 2500*100; if(total>=100) return 1000*100; return 0; }
-function bankToXP(ev){
-  const bal=_bankKurus(); if(bal<=0){ notify('Bakiye yok'); return; }
-  miniPrompt(ev,{ title:'💸 Kaç <b>kuruş</b> XP\'ye aktarılsın?<br><span style="color:var(--muted)">bakiye '+bal+' kr · 1 kr = 100 XP</span>', value:bal, onOk:(v)=>{
-    let k=Math.floor(v||0); if(!(k>0)){ notify('Geçersiz miktar'); return; }
-    k=Math.min(k,_bankKurus());
-    S.bankSpentKurus=(S.bankSpentKurus||0)+k;
-    S.bankCreditXp=(S.bankCreditXp||0)+k*100;   // v7.95: rank/level/günlük bar ETKİLENMEZ — sadece harcanabilir bakiye
-    _bankLogAdd('transfer','Bankadan XP\'ye: '+k+' kr → +'+(k*100)+' XP', -k);
-    save(); renderBank(); try{ renderXP(); }catch(e){}
-    notify('✓ '+(k*100)+' XP aktarıldı');
-  }});
-}
-function xpToBank(ev){
-  const xpBal=shopBalance(); if(xpBal<100){ notify('Yeterli XP yok (en az 100 XP)'); return; }
-  miniPrompt(ev,{ title:'🏦 Kaç <b>XP</b> bankaya aktarılsın?<br><span style="color:var(--muted)">harcanabilir '+xpBal+' XP · 100 XP = 1 kr</span>', value:xpBal-(xpBal%100), onOk:(v)=>{
-    let x=Math.floor(v||0); if(!(x>=100)){ notify('En az 100 XP gerekli'); return; }
-    x=Math.min(x,shopBalance()); x=x-(x%100); if(x<100){ notify('En az 100 XP gerekli'); return; }
-    const k=x/100;
-    S.spentXp=(S.spentXp||0)+x;
-    S.bankEarnedKurus=(S.bankEarnedKurus||0)+k;
-    _bankLogAdd('transfer','XP\'den bankaya: '+x+' XP → +'+k+' kr', +k);
-    save(); renderBank(); try{ renderXP(); }catch(e){}
-    notify('✓ '+k+' kuruş aktarıldı');
-  }});
-}
-function bankWithdraw(ev){
-  const bal=_bankKurus(); if(bal<=0){ notify('Bakiye yok'); return; }
-  miniPrompt(ev,{ title:'💵 Kaç <b>TL</b> çekilsin?<br><span style="color:var(--muted)">bakiye '+_fmtTL(bal)+'</span>', value:Math.floor(bal/100), onOk:(v)=>{
-    let tl=v||0; if(!(tl>0)){ notify('Geçersiz miktar'); return; }
-    let k=Math.round(tl*100); if(k>_bankKurus()) k=_bankKurus();
-    S.bankSpentKurus=(S.bankSpentKurus||0)+k;
-    _bankLogAdd('withdraw','💵 Para çekildi: '+_fmtTL(k), -k);
-    save(); renderBank();
-    notify('💵 '+_fmtTL(k)+' çekildi');
-  }});
 }
 // ════════════════════════════════════════
 // TAKVİM (haftalık zaman gridi + olay ekleme)
@@ -4656,11 +4636,13 @@ function renderSleepEntry(){
     '<div style="display:flex;gap:4px;margin-bottom:8px">'+qBtns+'</div>'+
     '<input class="inp fw" id="sleep-note" placeholder="not (ops: geç yattım, kâbus, kafein…)" value="'+_he(ex?ex.note||'':'')+'" style="margin-bottom:8px;font-size:9px">'+
     '<button class="btn primary fw" onclick="sleepSave()">'+(ex?'✓ GÜNCELLE':'✓ KAYDET')+'</button>'+
+    (ex?_sleepDelBtn(t):'')+
     '<button class="btn fw" style="margin-top:5px;font-size:8px;color:var(--muted)" onclick="sleepPickOtherDay(event)">← başka bir gece ekle/düzenle</button>';
   const upd=()=>{ const h=_sleepHours((g('sleep-bed')||{}).value,(g('sleep-wake')||{}).value); const d=g('sleep-dur'); if(d) d.textContent=h>0?(h+' sa'):'—'; };
   const bb=g('sleep-bed'), ww=g('sleep-wake'); if(bb) bb.oninput=upd; if(ww) ww.oninput=upd; upd();
 }
-function sleepSetQ(n){ _sleepDraftQ=n; renderSleepEntry(); }
+function _sleepDelBtn(d){ return '<button class="btn danger fw" style="margin-top:5px" onclick="sleepDelete(event,\''+d+'\')">🗑 BU KAYDI SİL</button>'; }
+function sleepSetQ(n){ _sleepDraftQ=n; renderSleep(); }
 let _sleepEntryDate=null;   // null → bugün (dün gece)
 function sleepPickOtherDay(ev){
   miniPrompt(ev,{ top:true, title:'Hangi sabahın uykusu?<br><span style="color:var(--muted)">YYYY-AA-GG (kalktığın gün). Gelecek girilemez.</span>', value:_sleepEntryDate||today(), placeholder:'2026-07-21', onOk:(v)=>{
@@ -4684,7 +4666,8 @@ function renderSleepEntryFor(d){
     '</div>'+
     '<div class="ilabel" style="margin-bottom:3px">KALİTE</div><div style="display:flex;gap:4px;margin-bottom:8px">'+qBtns+'</div>'+
     '<input class="inp fw" id="sleep-note" placeholder="not" value="'+_he(ex?ex.note||'':'')+'" style="margin-bottom:8px;font-size:9px">'+
-    '<button class="btn primary fw" onclick="sleepSave()">'+(ex?'✓ GÜNCELLE':'✓ KAYDET')+'</button>';
+    '<button class="btn primary fw" onclick="sleepSave()">'+(ex?'✓ GÜNCELLE':'✓ KAYDET')+'</button>'+
+    (ex?_sleepDelBtn(d):'');
   const upd=()=>{ const h=_sleepHours((g('sleep-bed')||{}).value,(g('sleep-wake')||{}).value); const dd=g('sleep-dur'); if(dd) dd.textContent=h>0?(h+' sa'):'—'; };
   const bb=g('sleep-bed'), ww=g('sleep-wake'); if(bb) bb.oninput=upd; if(ww) ww.oninput=upd; upd();
 }
@@ -4704,12 +4687,28 @@ function sleepSave(){
   if(arr.length>200) _gym().sleep=arr.slice(-200);
   // 🏋 hedef tutunca MP ödülü (gece başına 1 kez)
   const hit=hours>=_sleepGoal();
-  if(hit && !wasHit){ const gm=_gym(); gm.mpEarned=(gm.mpEarned||0)+15; notify('😴 +15 MP — hedef uyku (toparlanma)'); }
+  const gm=_gym(); gm.sleepRewarded=gm.sleepRewarded||[];
+  if(hit && !wasHit && !gm.sleepRewarded.includes(d)){
+    gm.sleepRewarded.push(d); if(gm.sleepRewarded.length>200) gm.sleepRewarded=gm.sleepRewarded.slice(-200);
+    gm.mpEarned=(gm.mpEarned||0)+15; notify('😴 +15 MP — hedef uyku (toparlanma)');
+  }
   _sleepEntryDate=null; _sleepDraftQ=0;
   save(); renderGym();
   try{ _checkAchievements(); }catch(e){}   // v7.81: uyku bazlı başarımlar
   notify('😴 Uyku kaydedildi: '+hours+' sa'+(hit?' 🎯':''));
   addLog('Uyku: '+_nightLabel(d)+' → '+hours+' sa (kalite '+q+'/5)'+(hit?' [hedef ✓]':''));
+}
+function sleepDelete(ev,d){
+  armBtn(ev,'sleepdel-'+d,()=>{
+    const gm=_gym(); const x=_sleepByDate(d); if(!x) return;
+    // silinen gece ödülünü almışsa tekrar girince ikinci kez MP vermesin
+    gm.sleepRewarded=gm.sleepRewarded||[]; if(x.hours>=_sleepGoal() && !gm.sleepRewarded.includes(d)) gm.sleepRewarded.push(d);
+    gm.sleepTombs=gm.sleepTombs||{}; gm.sleepTombs[d]=Date.now();   // sync silineni geri getirmesin
+    gm.sleep=gm.sleep.filter(s=>s.d!==d);
+    _sleepEntryDate=null; _sleepDraftQ=0;
+    save(); renderSleep();
+    notify('🗑 Uyku kaydı silindi: '+_nightLabel(d)); addLog('Uyku kaydı silindi: '+_nightLabel(d));
+  });
 }
 function sleepSetGoal(ev){
   miniPrompt(ev,{ title:'🎯 Uyku hedefi (saat)?', value:_sleepGoal(), min:4, onOk:(v)=>{ const n=Math.max(4,Math.min(12,parseFloat(v)||7.5)); _gym().sleepGoal=Math.round(n*10)/10; save(); renderGym(); notify('🎯 Uyku hedefi: '+_gym().sleepGoal+' sa'); }});
@@ -4814,15 +4813,17 @@ function _sleepCorrelation(){
   if(gg>bb*1.1) return '<span style="color:var(--green)">iyi uyku günü ort '+gg+' soru vs az uyku '+bb+'</span>';
   return 'iyi uyku ort '+gg+' soru · az uyku '+bb;
 }
+let _sleepListAll=false;
 function renderSleepList(){
   const box=g('sleep-list'); if(!box) return;
-  const rec=_sleepRecent(7);
+  const rec=_sleepRecent(_sleepListAll?200:7);
   if(!rec.length){ box.innerHTML=''; return; }
   const goal=_sleepGoal();
   box.innerHTML='<div style="font-size:8px;letter-spacing:2px;color:var(--muted);margin-bottom:5px">SON GECELER</div>'+
     rec.map(x=>{ const ic=['😫','🥱','😐','🙂','😴'][(x.q||3)-1]; const hit=x.hours>=goal;
-      return '<div style="display:flex;align-items:center;gap:8px;font-size:9px;padding:3px 0"><span style="flex:1;min-width:0;color:var(--bright)">'+_nightLabel(x.d)+' <span style="color:var(--muted)">'+(x.bed||'')+'→'+(x.wake||'')+'</span></span><span style="font-size:12px">'+ic+'</span><span style="font-family:Orbitron,monospace;color:'+(hit?'var(--green)':'#ff9e64')+';min-width:44px;text-align:right">'+x.hours+' sa</span><button class="btn" style="min-height:20px;padding:0 6px;font-size:7px" onclick="_sleepEntryDate=\''+x.d+'\';_sleepDraftQ=0;renderSleep()">✎</button></div>';
-    }).join('');
+      return '<div style="display:flex;align-items:center;gap:8px;font-size:9px;padding:3px 0"><button class="btn danger" style="order:9;min-height:28px;padding:0 8px;font-size:10px" onclick="sleepDelete(event,\''+x.d+'\')" title="Kaydı sil" aria-label="Uyku kaydını sil">🗑</button><span style="flex:1;min-width:0;color:var(--bright)">'+_nightLabel(x.d)+' <span style="color:var(--muted)">'+(x.bed||'')+'→'+(x.wake||'')+'</span></span><span style="font-size:12px">'+ic+'</span><span style="font-family:Orbitron,monospace;color:'+(hit?'var(--green)':'#ff9e64')+';min-width:44px;text-align:right">'+x.hours+' sa</span><button class="btn" style="min-height:20px;padding:0 6px;font-size:7px" onclick="_sleepEntryDate=\''+x.d+'\';_sleepDraftQ=0;renderSleep()">✎</button></div>';
+    }).join('')+
+    (_sleep().length>7?'<button class="btn fw mt8" onclick="_sleepListAll=!_sleepListAll;renderSleepList()">'+(_sleepListAll?'SON 7 GECE':'TÜM KAYITLAR ('+_sleep().length+')')+'</button>':'');
 }
 // ── 📅 HAFTALIK PROGRAM + PROGRESSIVE OVERLOAD ──
 const _GDOW=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'];  // Pzt-başlı görünüm
@@ -4851,6 +4852,22 @@ function _gymAppliedLoad(item, wk){
   const start=_gymItemStart(item), goal=_gymItemGoal(item);
   if(goal<=start) return Math.round(start);                        // hedef yok → statik (plato)
   return Math.round(goal - (goal-start)*Math.pow(0.8, Math.max(0,w-1)));   // asimptotik: hedefi ASLA aşmaz
+}
+// Tekrar artışını sıfırla: program hafta 1'e (başlangıç tekrarlarına) döner; egzersizler ve geçmiş kayıtlar kalır
+function gymProgReset(ev){
+  armBtn(ev,'gymprogreset',()=>{
+    const p=_gymProg(), gm=_gym(), t=today();
+    p.week=1; p.weekStart=_dstr(_mondayLocal(new Date())); p.resetAt=Date.now();
+    // bugünün yapılmamış program egzersizleri eski tekrar sayısını taşıyor → başlangıç değeriyle yeniden ekle
+    const stale=gm.exercises.filter(e=>e.fromProg && !e.done && e.date===t).map(e=>String(e.id));
+    if(stale.length){
+      gm.exTombs=[...new Set([].concat(gm.exTombs||[], stale))].slice(-200);
+      gm.exercises=gm.exercises.filter(e=>!stale.includes(String(e.id)));
+      _gymAddTodayProgram(true);
+    }
+    save(); renderGymProgram(); renderGym();
+    notify('↺ Tekrar artışı sıfırlandı — hafta 1'); addLog('GYM tekrar artışı sıfırlandı (hafta 1).');
+  });
 }
 function openGymProgram(){ _gymProgTick(); renderGymProgram(); const m=g('gym-prog-modal'); if(m) m.style.display='flex'; }
 function renderGymProgram(){
@@ -4887,7 +4904,8 @@ function renderGymProgram(){
     '<button class="btn" style="min-height:24px;padding:2px 10px;font-size:9px" onclick="g(\'gym-prog-modal\').style.display=\'none\'">✕</button></div>'+
     '<div style="font-size:8px;color:var(--muted);letter-spacing:1px;line-height:1.7;margin-bottom:8px">Egzersizi güne ata + <b style="color:var(--green)">başlangıç</b> ve <b style="color:var(--yellow)">hedef</b> tekrar gir. Tekrar hedefe <b>asimptotik</b> yaklaşır — hızlı başlar, platoya oturur, hedefi aşmaz (1→400 saçmalığı yok). Şu an <b style="color:var(--bright)">HAFTA '+(p.week||1)+'</b>.</div>'+
     '<canvas id="gym-prog-graph" style="width:100%;height:130px;display:block;background:var(--mid);border:1px solid var(--bd);border-radius:8px;margin-bottom:6px"></canvas>'+
-    '<div id="gym-prog-legend" style="display:flex;flex-wrap:wrap;gap:4px 8px;margin-bottom:12px"></div>'+
+    '<div id="gym-prog-legend" style="display:flex;flex-wrap:wrap;gap:4px 8px;margin-bottom:8px"></div>'+
+    '<button class="btn danger fw" style="margin-bottom:12px" onclick="gymProgReset(event)">↺ ARTIŞI SIFIRLA (HAFTA 1\'E DÖN)</button>'+
     dayHtml+
   '</div>';
   setTimeout(function(){ try{ drawGymProgGraph(); }catch(e){} }, 30);
@@ -5052,7 +5070,7 @@ function gymDeleteEx(ev,id){
 function renderGymExercises(){
   const t=today();
   const gm=_gym();
-  const yst=_srAddDays(t,-1);
+  const yd=new Date(); yd.setDate(yd.getDate()-1); const yst=_dstr(yd);
   // ⏳ v7.84: program egzersizi 2+ gün geçmiş & yapılmamışsa YOK ET (dünkü = GEÇTİ olarak kalır, ondan eskisi silinir)
   const _before=gm.exercises.length;
   gm.exercises=gm.exercises.filter(e=> !(e.fromProg && !e.done && e.date < yst));
@@ -5212,21 +5230,6 @@ function gymCheckMilestones(){
   GYM_TITLES.forEach(t=>{ if(!gm.titles.includes(t.id) && t.test(gm)){ gm.titles.push(t.id); changed=true; _achvToast('🎖','GYM unvanı', t.name); addLog('GYM unvanı: '+t.name); } });
   GYM_BADGES.forEach(b=>{ if(!gm.badges.includes(b.id) && b.test(gm)){ gm.badges.push(b.id); changed=true; _achvToast('📛','GYM rozeti', b.name); addLog('GYM rozeti: '+b.name); } });
   if(changed){ save(); try{ if(g('page-character')&&g('page-character').classList.contains('visible')) renderCharacter(); }catch(e){} }
-}
-
-function renderBank(){
-  const bal=g('bank-balance'); if(bal) bal.textContent=_fmtTL(_bankKurus());
-  const xn=g('bank-xp-note'); if(xn) xn.textContent='Harcanabilir XP: '+shopBalance()+'  ·  Bakiye: '+_bankKurus()+' kuruş';
-  const el=g('bank-log'); if(!el) return;
-  const log=S.bankLog||[];
-  const emp=g('bank-log-empty'); if(emp) emp.style.display=log.length?'none':'block';
-  el.innerHTML=log.map(e=>{
-    const pos=(e.delta||0)>=0;
-    return '<div class="fbet" style="padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.06)">'+
-      '<div style="flex:1;min-width:0"><div style="font-size:9px;color:var(--bright);word-break:break-word">'+_he(e.text||'')+'</div>'+
-      '<div style="font-size:7px;color:var(--muted)">'+_he(e.date||'')+' '+_he(e.t||'')+'</div></div>'+
-      '<b style="font-family:Orbitron,monospace;font-size:10px;color:'+(pos?'var(--green)':'var(--red)')+';flex-shrink:0;margin-left:8px">'+(pos?'+':'')+(e.delta||0)+' kr</b></div>';
-  }).join('');
 }
 
 function renderTimer(){
@@ -5849,10 +5852,10 @@ function earnBadge(id){
 // 🏆 BAŞARIMLAR (v7.81) — mevcut veriyle otomatik
 // ════════════════════════════════════════
 const ACHV_REWARD={
-  triad:{xp:30}, interday:{xp:40}, interday5:{xp:30}, srclear:{xp:25}, tripcrown:{xp:200, gold:1},
+  triad:{xp:30}, interday:{xp:40}, interday5:{xp:30}, tripcrown:{xp:200, gold:1},
   fw5:{xp:100}, fw30:{xp:250, gold:1}, sleepguard14:{xp:150, mp:30}, hydro30:{xp:150, mp:20}, riser7:{xp:120},
   recovsleep:{xp:80, mp:25}, mover10:{xp:120, mp:30},
-  srstreak7:{xp:100}, srstreak30:{xp:250, gold:1}, intermaster10:{xp:100}, intermaster30:{xp:200, gold:1},
+  intermaster10:{xp:100}, intermaster30:{xp:200, gold:1},
   anka1:{xp:100}, anka3:{xp:150}, anka5:{xp:250, gold:1}, zeroweek:{xp:200, gold:1},
   tyt5:{xp:60}, tyt10:{xp:100}, tyt20:{xp:160}, tyt50:{xp:280, gold:1}, tyt100:{xp:450, gold:1}, tyt150:{xp:700, gold:2, mp:50},
   ayt5:{xp:60}, ayt10:{xp:100}, ayt20:{xp:160}, ayt50:{xp:280, gold:1}, ayt100:{xp:450, gold:1}, ayt150:{xp:700, gold:2, mp:50},
@@ -5912,11 +5915,6 @@ function _checkAchievements(){
   // Su 30 gün / Erken Kuş 7 gün
   if(_streakDays(S.waterGoalDays)>=30) _earnAchv('hydro30');
   if(_streakDays(S.earlyDays)>=7) _earnAchv('riser7');
-  // SR serisi + Flashcard Clear
-  const srs=_streakDays(S.srDoneDays);
-  if(srs>=7) _earnAchv('srstreak7');
-  if(srs>=30) _earnAchv('srstreak30');
-  if(((S.srItems||[]).length>0) && srDueItems().length===0) _earnAchv('srclear');
   // Kusursuz Hafta
   if(_streakDays(S.zeroDays)>=7) _earnAchv('zeroweek');
   // Daily Triad (Mat+Fen+Türkçe, her ≥5dk)
@@ -6159,12 +6157,12 @@ function miniPrompt(ev, opts){
 // ── BAŞARIM AĞACI (v7.26) — skill-tree görünümü ──
 // Ağaç dizilimi: bağlantılar görsel yol haritasıdır, kazanım bağımsızdır.
 const SK_TREES=[
-  {title:'📚 Akademi',    rows:[ ['scholar'], ['q500','exam10'], ['q2000','net100'], ['slayer','tree10'], ['focus50h','sr20'], ['focus200h','bank100'], ['tasklegend'] ]},
+  {title:'📚 Akademi',    rows:[ ['scholar'], ['q500','exam10'], ['q2000','net100'], ['slayer','tree10'], ['focus50h'], ['focus200h'], ['tasklegend'] ]},
   {title:'🔄 Alışkanlık', rows:[ ['habit3'], ['habit7'], ['habit21','habits10'], ['habit30','daystreak7'], ['habit60','habit5all'], ['habit100','daystreak30'], ['disciplined','screenguard'] ]},
   {title:'🏋 Spor',       rows:[ ['gt_acemi','gb_kalp'], ['gt_demir','gb_dambil'], ['gt_atlet','gb_krono'], ['gt_sparta','gb_ates'], ['gt_gladyator','gt_maraton'], ['gt_mudavim','gt_demirbas'] ]},
   {title:'🧾 Denemeler',  rows:[ ['tyt5','ayt5'], ['tyt10','ayt10'], ['tyt20','ayt20'], ['tyt50','ayt50'], ['tyt100','ayt100'], ['tyt150','ayt150'] ]},
   {title:'😴 Ritim & Sağlık', rows:[ ['fw5'], ['fw30','sleepguard14'], ['riser7','hydro30'], ['recovsleep','mover10'] ]},
-  {title:'🎯 Hedefler',   rows:[ ['anka1'], ['anka3','zeroweek'], ['anka5','srstreak7'], ['srstreak30','intermaster10'], ['intermaster30'] ]},
+  {title:'🎯 Hedefler',   rows:[ ['anka1'], ['anka3','zeroweek'], ['anka5','intermaster10'], ['intermaster30'] ]},
 ];
 const _GYM_BADGE_EMOJI={ gb_kalp:'🫀', gb_krono:'⏱', gb_dambil:'🏋', gb_ates:'🔥' };
 // Tek düğüm bilgisi: BADGES / GYM_TITLES / GYM_BADGES kaynaklarını birleştirir
@@ -6785,33 +6783,10 @@ function cancelBossNotification(){
   swPost({ type:'cancel', tag:'overclock-boss' });
 }
 
-// ── Aralıklı tekrar günlük bildirimi ──
-// Her gün SRS_HOUR'da "bugün N konu tekrar var" hatırlatması. Her açılış/arkaplanda yeniden kurulur.
-const _NID_SRS = 1004;
-const SRS_HOUR = 10;   // sabah 10:00
-function _nextSrsTime(){
-  const now=new Date();
-  const t=new Date(); t.setHours(SRS_HOUR,0,0,0);
-  if (t.getTime() <= now.getTime()) t.setDate(t.getDate()+1);
-  return t;
-}
-function scheduleSrsNotification(){
-  try{
-    const when=_nextSrsTime();
-    const byDate=when.toISOString().slice(0,10);
-    const dueByThen=(S.srItems||[]).filter(it=> it.due <= byDate).length;
-    if (dueByThen<=0){ cancelSrsNotification(); return; }
-    const title='🧠 ARALIKLI TEKRAR';
-    const body=dueByThen+' konu tekrar zamanı — bugün gözden geçir.';
-    if (_isNative()){ _nativeSchedule(_NID_SRS, when.getTime(), title, body); return; }
-    if (('Notification' in window) && Notification.permission==='granted'){
-      swPost({ type:'schedule', at: when.getTime(), tag:'overclock-srs', kind:'srs', title, body, icon:_NOTIF_ICON });
-    }
-  }catch(e){}
-}
-function cancelSrsNotification(){
-  if (_isNative()){ _nativeCancel(_NID_SRS); return; }
-  swPost({ type:'cancel', tag:'overclock-srs' });
+// v8.0: Aralıklı Tekrar kaldırıldı — eski sürümün cihaza kurduğu günlük alarmı sil
+function _cancelRetiredSrsNotif(){
+  if (_isNative()) _nativeCancel(1004);
+  else swPost({ type:'cancel', tag:'overclock-srs' });
 }
 
 // ── Alışkanlık hatırlatıcıları (her gün belirtilen saatte) ──
@@ -6924,7 +6899,7 @@ function reminderTick(){
 // ════════════════════════════════════════
 // SHOP / INVENTORY (NEW v6)
 // ════════════════════════════════════════
-function shopBalance(){ return Math.max(0, (S.totalXp||0) + (S.bankCreditXp||0) - (S.spentXp||0)); }   // v7.95: banka kredisi harcanabilir ama rank'a saymaz
+function shopBalance(){ return Math.max(0, (S.totalXp||0) + (S.bankCreditXp||0) - (S.spentXp||0)); }   // bankCreditXp harcanabilir ama rank'a saymaz
 
 function buyItem(id){
   const item = SHOP_ITEMS.find(x=>x.id===id); if (!item) return;
@@ -7073,7 +7048,6 @@ function openBgModal(){
   // populate target select with all tab names
   const sel=g('bg-target');
   if (sel && !sel.options.length){
-    // v7.54.2: liste güncel nav ile birebir (ölü planner/tasks çıktı; takvim/okuma/gym/banka/srs/müfredat girdi)
     const tabs = [
       ['global','📌 Tüm sekmeler'],
       ['cockpit','⬛ HQ'],
@@ -7082,11 +7056,9 @@ function openBgModal(){
       ['reading','📚 Okuma Salonu'],
       ['gym','🏋 GYM'],
       ['exam','📝 Net Takip'],
-      ['bank','🏦 Soru Bankası'],
       ['tree','🌳 Deneme Ağacı'],
-      ['currmap','🗺 Müfredat'],
-      ['srs','🧠 Aralıklı Tekrar'],
       ['stats','📊 İstatistik'],
+      ['leaderboard','🏆 Leaderboard'],
       ['character','🧬 Character'],
       ['shop','📦 Market'],
       ['log','🗒 Log'],
@@ -8226,14 +8198,14 @@ const CASE_ITEMS_STANDARD = [
   { id:'s_font_raj',  weight:3,    tier:'rare',      icon:'🛸', name:'Retro Uzay Font',       desc:'Sayaç sayıları yuvarlak retro-sci-fi (Audiowide). Character sayfasından aç/kapat.', fx:()=>{ const c=_cs(); c.unlocked=c.unlocked||{}; c.unlocked.fontRaj=true; c.timerFont='raj'; notify('🛸 Retro Uzay font aktif'); } },
   { id:'s_readserum', weight:12,   tier:'common',    icon:'📖', name:'Hız Okuma Serumu',      desc:'Sonraki okuma seansında sayfa XP\'si 2 kat', fx:()=>{ S.readBuff=(S.readBuff||0)+1; notify('📖 Sonraki okuma seansı 2× sayfa XP'); } },
   { id:'s_prodday',   weight:7,    tier:'uncommon',  icon:'📅', name:'Verimli Gün',           desc:'Sonraki 3 takvim görevi 2× XP', fx:()=>{ const cs=_cs(); cs.taskBuffRemaining=(cs.taskBuffRemaining||0)+3; notify('📅 Sonraki 3 takvim görevi 2× XP'); } },
-  { id:'s_kurus',     weight:6,    tier:'common',    icon:'🪙', name:'Bozuk Para',            desc:'+100 kuruş Soru Bankası', fx:()=>{ bankEarn(100,'kasa','Kasa: Bozuk Para'); notify('🪙 +100 kr Soru Bankası'); } },
+  { id:'s_kurus',     weight:6,    tier:'common',    icon:'🪙', name:'XP Jetonu',             desc:'+100 XP', fx:()=>{ addXP(100,'Kasa: XP Jetonu'); notify('🪙 +100 XP'); } },
   { id:'s_statcrystal',weight:0.8, tier:'epic',      icon:'⬢', name:'Stat Kristali',         desc:'Karaktere +1 stat puanı', fx:()=>{ const c=_char(); c.statPoints=(c.statPoints||0)+1; notify('⬢ +1 stat puanı'); } },
   { id:'s_xp1000',    weight:0.15, tier:'legendary', icon:'💎', name:'Anlık 1000 XP',         desc:'Hemen +1000 XP'                         , fx:()=>{ addXP(1000,'Kasa: 1000 XP'); } },
   { id:'s_gold_up',   weight:0.05, tier:'legendary', icon:'✨', name:'Gold Kasa Yükseltmesi', desc:'+1 Gold Kasa'                           , fx:()=>{ _cs().gold++; notify('✨ +1 Gold Kasa'); } },
 ];
 
 const CASE_ITEMS_GOLD = [
-  { id:'g_kurus',     weight:12,   tier:'common',    icon:'💵', name:'Deste',                 desc:'+1000 kuruş Soru Bankası', fx:()=>{ bankEarn(1000,'kasa','Gold Kasa: Deste'); notify('💵 +1000 kr Soru Bankası'); } },
+  { id:'g_kurus',     weight:12,   tier:'common',    icon:'🪙', name:'XP Destesi',            desc:'+500 XP', fx:()=>{ addXP(500,'Gold Kasa: XP Destesi'); notify('🪙 +500 XP'); } },
   { id:'g_statx2',    weight:3,    tier:'epic',      icon:'⬢', name:'Çift Stat Kristali',    desc:'Karaktere +2 stat puanı', fx:()=>{ const c=_char(); c.statPoints=(c.statPoints||0)+2; notify('⬢⬢ +2 stat puanı'); } },
   { id:'g_font_bungee',weight:4,   tier:'epic',      icon:'🎪', name:'Neon Font',             desc:'Sayaç sayıları kalın neon stil (Bungee). Character sayfasından aç/kapat.', fx:()=>{ const c=_cs(); c.unlocked=c.unlocked||{}; c.unlocked.fontBungee=true; c.timerFont='bungee'; notify('🎪 Neon font aktif'); } },
   { id:'g_3session',  weight:50,   tier:'common',    icon:'🚀', name:'3 Session Buff',        desc:'Sonraki 3 session +%20 XP'              , fx:()=>{ _cs().sessionBuffRemaining=3; notify('🚀 Sonraki 3 session +%20 XP'); } },
@@ -8297,7 +8269,7 @@ function maybeGrantGoldCase(){
 }
 
 // ════════════════════════════════════════
-// 🎓 DERSE ÖZEL KASALAR (v7.92) — her 500 soruda düşer; weighted (kuruş nadir)
+// 🎓 DERSE ÖZEL KASALAR (v7.92) — her 500 soruda düşer; weighted
 // ════════════════════════════════════════
 const _SUBJ_CASE_META={
   'TYT Paragraf':{ic:'📖',cn:'Kelime Kasası',tt:'Hızlı Okur'},
@@ -8333,12 +8305,12 @@ function _subjCasePool(subj){
     {id:P+'sprint',weight:18,  tier:'common',   icon:'⚡', name:'30dk Sprint',          desc:'Sonraki 30dk session 1.5× XP',   fx:()=>{ _cs().sprintActive=true; notify('⚡ Sprint aktif — sonraki 30dk 1.5×'); }},
     {id:P+'sess',  weight:13,  tier:'uncommon', icon:'🚀', name:'3 Session Buff',       desc:'Sonraki 3 session +%20 XP',      fx:()=>{ _cs().sessionBuffRemaining=3; notify('🚀 Sonraki 3 session +%20 XP'); }},
     {id:P+'stat1', weight:9,   tier:'uncommon', icon:'⬢', name:'Stat Kristali',        desc:'+1 stat puanı',                  fx:()=>{ const c=_char(); c.statPoints=(c.statPoints||0)+1; notify('⬢ +1 stat puanı'); try{renderCharacter();}catch(e){} }},
-    {id:P+'kr1',   weight:7,   tier:'uncommon', icon:'🪙', name:'Bozuk Para',           desc:'+400 kuruş Soru Bankası',        fx:()=>{ bankEarn(400,'kasa',mt.cn+': Bozuk Para'); notify('🪙 +400 kr'); }},
+    {id:P+'kr1',   weight:7,   tier:'uncommon', icon:'🪙', name:'XP Jetonu',            desc:'+400 XP',                        fx:()=>{ addXP(400,mt.cn+': XP Jetonu'); notify('🪙 +400 XP'); }},
     {id:P+'stat2', weight:5,   tier:'rare',     icon:'⬢', name:'Çift Stat Kristali',   desc:'+2 stat puanı',                  fx:()=>{ const c=_char(); c.statPoints=(c.statPoints||0)+2; notify('⬢⬢ +2 stat puanı'); try{renderCharacter();}catch(e){} }},
     {id:P+'std',   weight:4,   tier:'rare',     icon:'🎁', name:'Bedava Standard',      desc:'+1 Standard Kasa',               fx:()=>{ _cs().standard++; notify('🎁 +1 Standard Kasa'); }},
     {id:P+'boost', weight:2.5, tier:'rare',     icon:'🔥', name:'2× XP — 30dk',         desc:'30 dk boyunca tüm XP 2 kat',     fx:()=>{ S.boostUntil=Date.now()+1800*1000; S.activeShield=false; notify('🔥 2× XP boost — 30dk'); try{renderBoostBanner();}catch(e){} }},
-    {id:P+'title', weight:2,   tier:'epic',     icon:'🏅', name:'"'+mt.tt+'" Unvanı',   desc:'Profil unvanına '+mt.tt+' eklenir', fx:()=>{ const c=_cs(); c.profileTitles=c.profileTitles||[]; if(!c.profileTitles.includes(mt.tt)){ c.profileTitles.push(mt.tt); notify('🏅 Unvan: '+mt.tt); } else { bankEarn(600,'kasa','Unvan tekrar → kr'); notify('🏅 Unvan zaten var → +600 kr'); } }},
-    {id:P+'kr2',   weight:0.6, tier:'epic',     icon:'💎', name:'Büyük Deste',          desc:'+1500 kuruş Soru Bankası',       fx:()=>{ bankEarn(1500,'kasa',mt.cn+': Büyük Deste'); notify('💎 +1500 kr'); }},
+    {id:P+'title', weight:2,   tier:'epic',     icon:'🏅', name:'"'+mt.tt+'" Unvanı',   desc:'Profil unvanına '+mt.tt+' eklenir', fx:()=>{ const c=_cs(); c.profileTitles=c.profileTitles||[]; if(!c.profileTitles.includes(mt.tt)){ c.profileTitles.push(mt.tt); notify('🏅 Unvan: '+mt.tt); } else { addXP(600,'Unvan tekrar'); notify('🏅 Unvan zaten var → +600 XP'); } }},
+    {id:P+'kr2',   weight:0.6, tier:'epic',     icon:'💎', name:'Büyük XP Destesi',     desc:'+1500 XP',                       fx:()=>{ addXP(1500,mt.cn+': Büyük XP Destesi'); notify('💎 +1500 XP'); }},
   ];
 }
 // soru eklenince çağır: yeni 500-eşiği aşıldıysa bildir
@@ -8947,7 +8919,6 @@ const STUDY_SUBJECTS = [
   'AYT Matematik','AYT Fizik','AYT Kimya','AYT Biyoloji',
   'TYT Türkçe',   // eski statlar görünür kalsın (artık seçilemez)
 ];
-// Ders zorluk katsayıları (varsayılan). Kullanıcı Ayarlar'dan değiştirebilir (S.subjectCoeff).
 const SUBJECT_OPTIONS = [
   ['TYT',[
     ['TYT Mat','TYT Matematik'],
@@ -8973,21 +8944,17 @@ const SUBJECT_OPTIONS = [
     ['Genel Tekrar','Genel Tekrar'],
   ]],
 ];
-const _DEF_COEFF = {
-  'AYT Matematik':4,'AYT Fizik':4,'AYT Kimya':3,'AYT Biyoloji':3,
-  'TYT Matematik':3,'TYT Geometri':3,'TYT Fizik':3,'TYT Kimya':3,'TYT Biyoloji':2,'TYT Türkçe':2,'TYT Paragraf':2,'TYT Dilbilgisi':2,
-  'TYT Tarih':1,'TYT Coğrafya':1,'TYT Felsefe':1,'TYT Din':1,
+// Soru başına puan — SABİT, herkes için aynı (leaderboard sıralaması buna dayanır). Listede olmayan ders: 1
+const SUBJECT_POINTS = {
+  'TYT Matematik':4,'AYT Matematik':4,'TYT Geometri':4,
+  'AYT Fizik':3,'AYT Kimya':3,
+  'AYT Biyoloji':2,'TYT Fizik':2,'TYT Kimya':2,
 };
 // Kısa etiket → tam ders adı (eski hatalı kayıtlar 'AYT Kim' gibi kısa değer taşıyor)
 const _SUBJ_CANON={};
 SUBJECT_OPTIONS.forEach(([grp,items])=>items.forEach(([shortLbl,fullVal])=>{ _SUBJ_CANON[shortLbl]=fullVal; }));
 function _canonSubj(sname){ return _SUBJ_CANON[sname]||sname||''; }
-function _coeff(subject){
-  subject=_canonSubj(subject);
-  const c = (S.subjectCoeff||{})[subject];
-  if (typeof c === 'number' && c>0) return c;
-  return _DEF_COEFF[subject] || 1;
-}
+function _coeff(subject){ return SUBJECT_POINTS[_canonSubj(subject)] || 1; }
 
 function examDefs(){ const t=g('exam-type'); return EXAM_DEFS[(t&&t.value)||'TYT']||EXAM_DEFS.TYT; }
 
@@ -9061,21 +9028,18 @@ function addExam(){
   S.exams.sort((a,b)=> (a.date<b.date?-1:a.date>b.date?1:a.id-b.id));
   wrongTopicKeys.forEach(key => registerWrongTopic(key, examId, date));
   _examWrongChips = [];
-  // Soru bankası: deneme netine göre ödül (100-105→1000TL, 105-110→2500TL, 110+→5000TL)
   if(S.exams.length>=10) earnBadge('exam10');
   try{ _checkAchievements(); }catch(e){}   // v7.81: TYT/AYT kademeleri
   if(total>=100) earnBadge('net100');
-  const _netReward = _examNetRewardKurus(Math.round(total*100)/100);
-  if(_netReward>0){ bankEarn(_netReward, 'deneme', 'Deneme '+type+' — '+total.toFixed(2)+' net → '+_fmtTL(_netReward)); }
   save();
   // clear D/Y inputs
   examDefs().forEach(sd=>{ const d=g('exam-d-'+sd.key); if(d) d.value=''; const y=g('exam-y-'+sd.key); if(y) y.value=''; });
   const nm=g('exam-name'); if(nm) nm.value='';
   updateExamPreview();
-  notify('✓ DENEME KAYDEDİLDİ // '+type+' '+total.toFixed(2)+' NET'+(_netReward>0?' // 🏦 +'+_fmtTL(_netReward):'')+(wrongTopicKeys.length?' // +'+wrongTopicKeys.length+' yanlış konu':''));
-  addLog('Deneme: '+type+(name?' ('+name+')':'')+' — '+total.toFixed(2)+' net'+(_netReward>0?' (+'+_fmtTL(_netReward)+' banka)':'')+(wrongTopicKeys.length?' ['+wrongTopicKeys.length+' konu]':''));
+  notify('✓ DENEME KAYDEDİLDİ // '+type+' '+total.toFixed(2)+' NET'+(wrongTopicKeys.length?' // +'+wrongTopicKeys.length+' yanlış konu':''));
+  addLog('Deneme: '+type+(name?' ('+name+')':'')+' — '+total.toFixed(2)+' net'+(wrongTopicKeys.length?' ['+wrongTopicKeys.length+' konu]':''));
   _netChartType=type; document.querySelectorAll('#ng-TYT,#ng-AYT').forEach(b=>b.classList.toggle('active',b.id==='ng-'+type));
-  renderExam(); try{ renderBank(); }catch(e){}
+  renderExam();
 }
 
 function deleteExam(id){
@@ -9373,6 +9337,10 @@ function addQuestions(){
   if(!subj||!c||c<1){ notify('DERS VE SORU SAYISI GİR!'); return; }
   S.questionLog=S.questionLog||{};
   S.questionLog[subj]=(S.questionLog[subj]||0)+c;
+  // Elle eklenen sorular da güne/haftaya yazılır (leaderboard haftalık puanı); durationMin 0 → ideal süre hesabına girmez
+  S.prodSessions=S.prodSessions||[];
+  S.prodSessions.push({ sid:'q'+Date.now(), date:today(), subject:subj, durationMin:0, questions:c, points:c*_coeff(subj), breakMin:0 });
+  S.prodSessions=_trimSessions(S.prodSessions);
   save();
   const ci=g('q-count'); if(ci) ci.value='';
   notify('✓ '+c+' SORU EKLENDİ // '+subj);
@@ -9453,9 +9421,7 @@ function renderWrongTopicsAutocomplete(){
   const dl = g('wrong-topics-dl'); if(!dl) return;
   const set = new Set();
   Object.values(S.wrongTopics||{}).forEach(w=>{ if(w&&w.name) set.add(w.name); });
-  // 🗺 Müfredat sayfasındaki konular — yazınca eşleşir, listeden tıklanır
-  try{ Object.values(CURR_SEED).forEach(arr=>arr.forEach(n=>set.add(n))); }catch(e){}
-  try{ Object.values(S.currMap||{}).forEach(arr=>(arr||[]).forEach(it=>{ if(it&&it.n) set.add(it.n); })); }catch(e){}
+  Object.values(TOPIC_SUGGESTIONS).forEach(arr=>arr.forEach(n=>set.add(n)));   // YKS konuları — yazınca eşleşir, listeden tıklanır
   const names=[...set].sort((a,b)=>a.localeCompare(b,'tr'));
   dl.innerHTML = names.map(n=>'<option value="'+n.replace(/"/g,'&quot;')+'"></option>').join('');
 }
@@ -9832,7 +9798,6 @@ function renderTree(){
           '<div style="display:flex;gap:4px;flex-wrap:wrap">'+
             '<button class="btn primary" style="flex:1;min-height:28px;padding:2px 8px;font-size:8px" onclick="markTopicFixed(\''+safeKey+'\')">✓ DÜZELTİLDİ (+15 XP)</button>'+
             '<button class="btn" style="min-height:28px;padding:2px 8px;font-size:8px" onclick="treePlanToCalendar(\''+safeKey+'\')" title="Çözümü takvime planla">📅 PLANLA</button>'+
-            '<button class="btn" style="min-height:28px;padding:2px 8px;font-size:8px" onclick="srAddTopicFromTree(\''+safeKey+'\')" title="Aralıklı tekrara ekle">🧠</button>'+
             '<button class="btn" style="min-height:28px;padding:2px 8px;font-size:8px" onclick="deleteTopic(event,\''+safeKey+'\')">🗑</button>'+
           '</div>')+
     '</div>';
@@ -9894,98 +9859,7 @@ function renderPlateauWarnings(){
   }).join('') || '<div style="font-size:8px;color:var(--dim);letter-spacing:1px">Uyarı yok — yeterli veri toplandıkça erken uyarılar burada görünecek.</div>';
 }
 
-// ════════════════════════════════════════
-// ARALIKLI TEKRAR — SM-2 algoritması
-// ════════════════════════════════════════
-function _srAddDays(dateStr, days){ const d=new Date(dateStr); d.setDate(d.getDate()+Math.round(days)); return d.toISOString().slice(0,10); }
-function srDueItems(){ const t=today(); return (S.srItems||[]).filter(it=>it.due<=t); }
-function srAdd(){
-  const inp=g('sr-topic'); if(!inp) return;
-  const t=(inp.value||'').trim(); if(!t){ notify('Konu adı gir'); return; }
-  if(!S.srItems) S.srItems=[];
-  const id = String(Date.now())+'-'+Math.floor((typeof performance!=='undefined'?performance.now():0)%100000);
-  // İlk tekrar bugün gösterilsin (kullanıcı bugün çalıştı → yarın ilk gerçek tekrar mantıklı ama
-  // hemen 1 kez gözden geçirmesi için due=bugün; ilk "İyi" ile 1 güne, sonra 6 güne açılır)
-  S.srItems.push({ id, topic:t, ease:2.5, interval:0, reps:0, lapses:0, due:today(), created:today(), last:null });
-  inp.value='';
-  save(); renderSrs(); try{ renderSrsBadge(); scheduleSrsNotification(); }catch(e){}
-  addLog('Tekrar konusu eklendi: '+t);
-  notify('🧠 Eklendi — tekrar planı başladı');
-}
-function srRate(id, q){
-  const it=(S.srItems||[]).find(x=>x.id===id); if(!it) return;
-  if(q<3){
-    if((S.srShield||0)>0){ S.srShield--; notify('🧠 Tekrar kalkanı kullanıldı — zincir korundu'); }
-    else { it.reps=0; it.interval=1; it.lapses=(it.lapses||0)+1; }
-  } else {
-    if((it.reps||0)===0) it.interval=1;
-    else if(it.reps===1) it.interval=6;
-    else it.interval=Math.max(1, Math.round((it.interval||1)*(it.ease||2.5)));
-    it.reps=(it.reps||0)+1;
-    let ef=(it.ease||2.5)+(0.1-(5-q)*(0.08+(5-q)*0.02));
-    it.ease=Math.max(1.3, Math.round(ef*100)/100);
-  }
-  it.last=today();
-  it.due=_srAddDays(today(), it.interval);
-  _recordDay('srDoneDays');   // v7.81: SR serisi
-  save(); renderSrs(); try{ renderSrsBadge(); scheduleSrsNotification(); }catch(e){} try{ _checkAchievements(); }catch(e){}
-}
-function srDelete(ev,id){
-  armBtn(ev,'srdel',()=>{
-  S.srTombs=(S.srTombs||[]); S.srTombs.push(String(id)); if(S.srTombs.length>200) S.srTombs=S.srTombs.slice(-200);
-  S.srItems=(S.srItems||[]).filter(x=>x.id!==id);
-  save(); renderSrs(); try{ renderSrsBadge(); scheduleSrsNotification(); }catch(e){}
-  });
-}
-// Deneme Ağacı → aralıklı tekrara konu ekle (sistemleri birbirine bağlar)
-function srAddFromTopic(name, quiet){
-  if(!name) return false;
-  if(!S.srItems) S.srItems=[];
-  if(S.srItems.some(it=> (it.topic||'').toLowerCase()===String(name).toLowerCase())){
-    if(!quiet) notify('🧠 "'+name+'" zaten tekrar listende');
-    return false;
-  }
-  const id=String(Date.now())+'-'+Math.floor((typeof performance!=='undefined'?performance.now():0)%100000);
-  S.srItems.push({ id, topic:name, ease:2.5, interval:0, reps:0, lapses:0, due:today(), created:today(), last:null });
-  try{ renderSrs(); renderHqToday(); renderHqCalTasks(); scheduleSrsNotification(); }catch(e){}
-  if(!quiet){ notify('🧠 Tekrara eklendi: '+name); addLog('Tekrara eklendi (Deneme Ağacı): '+name); }
-  return true;
-  if((S.srItems||[]).length>=20) earnBadge('sr20');
-}
-function srAddTopicFromTree(key){
-  const w=(S.wrongTopics||{})[key]; if(!w) return;
-  if(srAddFromTopic(w.name)) save();
-}
-function renderSrs(){
-  const dueList=g('sr-due-list'); if(!dueList) return;
-  const t=today();
-  const due=srDueItems();
-  const cnt=g('sr-due-count'); if(cnt) cnt.textContent=due.length;
-  const de=g('sr-due-empty'); if(de) de.style.display=due.length?'none':'block';
-  dueList.innerHTML=due.map(it=>{
-    const od = it.due<t;
-    return '<div style="background:var(--mid);border:1px solid var(--bd);border-left:3px solid '+(od?'var(--yellow)':'var(--bright)')+';padding:10px 12px;margin-bottom:8px">'+
-      '<div style="font-size:11px;color:var(--white);font-weight:700;margin-bottom:8px">'+_he(it.topic)+(od?' <span style="font-size:8px;color:var(--yellow)">(gecikmiş)</span>':'')+'</div>'+
-      '<div style="display:flex;gap:4px;flex-wrap:wrap">'+
-        '<button class="btn" style="flex:1;min-width:64px;border-color:var(--red);color:var(--red)" onclick="srRate(\''+it.id+'\',0)">Unuttum</button>'+
-        '<button class="btn" style="flex:1;min-width:54px" onclick="srRate(\''+it.id+'\',3)">Zor</button>'+
-        '<button class="btn" style="flex:1;min-width:54px" onclick="srRate(\''+it.id+'\',4)">İyi</button>'+
-        '<button class="btn primary" style="flex:1;min-width:54px" onclick="srRate(\''+it.id+'\',5)">Kolay</button>'+
-      '</div></div>';
-  }).join('');
-  const allList=g('sr-all-list'); if(!allList) return;
-  const all=(S.srItems||[]).slice().sort((a,b)=> a.due<b.due?-1:(a.due>b.due?1:0));
-  const ae=g('sr-all-empty'); if(ae) ae.style.display=all.length?'none':'block';
-  allList.innerHTML=all.map(it=>{
-    const dleft=daysUntil(it.due);
-    const when = dleft<=0?'bugün':(dleft+' gün sonra');
-    return '<div class="fbet" style="background:var(--mid);border:1px solid var(--bd);padding:8px 10px;margin-bottom:6px">'+
-      '<span style="font-size:10px;color:var(--bright);flex:1;word-break:break-word">'+_he(it.topic)+'</span>'+
-      '<span style="display:flex;align-items:center;gap:8px;flex-shrink:0"><span style="font-size:8px;color:var(--muted)">⏭ '+when+' · '+(it.reps||0)+'x</span>'+
-      '<button onclick="srDelete(event,\''+it.id+'\')" style="background:none;border:none;color:var(--dim);cursor:pointer;font-size:12px">✕</button></span></div>';
-  }).join('');
-}
-// HQ "Bugün" kutusu: tekrar + gecikmiş hatırlatıcı + net düşüşü tek yerde
+// HQ "Bugün" kutusu: öneri + gecikmiş hatırlatıcı + net düşüşü tek yerde
 function _decliningSubjectLabels(){
   const out=[];
   ['TYT','AYT'].forEach(type=>{
@@ -10009,8 +9883,6 @@ function _studySuggestion(){
       const w=wt[0][1]; const kalan=Math.max(1,(w.target||15)-(w.solved||0));
       return {ico:'🎯', txt:'Öneri: '+w.name+' — '+kalan+' soru kaldı', tab:'tree'};
     }
-    const due=srDueItems().length;
-    if(due>0) return {ico:'🎯', txt:'Öneri: '+due+' konuyu tekrar et', tab:'srs'};
     const decl=_decliningSubjectLabels();
     if(decl.length) return {ico:'🎯', txt:'Öneri: '+decl[0]+' dersine odaklan (net düşüşte)', tab:'exam'};
   }catch(e){}
@@ -10036,8 +9908,6 @@ function renderHqToday(){
   if(rd && rd.score==='düşük'){ items.push({ico:'😴',txt:'Form düşük — '+(rd.h!=null?('dün '+rd.h+' sa'):('ort '+rd.avg7+' sa'))+'; bugün ağır tempoyu abartma',tab:'gym'}); }
   const sug=_studySuggestion();
   if(sug) items.push(sug);
-  const due=srDueItems().length;
-  if(due>0) items.push({ico:'🧠',txt:due+' konu tekrar zamanı',tab:'srs'});
   const t=today();
   const overdue=(S.tasks||[]).filter(tk=>!tk.done && tk.deadline && tk.deadline<t).length;
   if(overdue>0) items.push({ico:'⚠',txt:overdue+' gecikmiş hatırlatıcı',tab:'tasks'});
@@ -10048,7 +9918,6 @@ function renderHqToday(){
   const ll=g('hq-today-list');
   if(ll) ll.innerHTML=items.map(it=>'<button class="hq-today-row" onclick="goTab(null,\''+it.tab+'\')"><span>'+it.ico+'  '+_he(it.txt)+'</span><span class="hq-today-go">›</span></button>').join('');
 }
-function renderSrsBadge(){ renderHqToday(); }   // geriye dönük çağrı uyumu
 
 // ════════════════════════════════════════
 // HAFTALIK RAPOR (Pazar akşamı belirir, hafta-seçmeli arşiv)
@@ -10076,7 +9945,6 @@ function generateWeeklyReport(weekId){
   });
   const topicsFixed=Object.values(S.wrongTopics||{}).filter(w=>w.fixed && w.fixedAt>=mon && w.fixedAt<=sun).length;
   const tasksDone=(S.tasks||[]).filter(tk=>tk.doneDate && tk.doneDate>=mon && tk.doneDate<=sun).length;
-  const reviews=(S.srItems||[]).filter(it=>it.last && it.last>=mon && it.last<=sun).length;
   // deneme GİRİŞ tarihine göre sayılır (id=eklenme zamanı damgası; geçen haftanın denemesini
   // bu hafta girersen BU haftanın raporuna düşer — mükerrer hafta sayımı olmaz)
   const _entryDs=e=>{ const n2=Number(e.id); return (isFinite(n2)&&n2>1e12)?_dstr(new Date(n2)):e.date; };
@@ -10095,7 +9963,7 @@ function generateWeeklyReport(weekId){
   const soruCount=(S.prodSessions||[]).filter(p=>p.date>=mon&&p.date<=sun).reduce((a,p)=>a+(p.questions||0),0);
   const examList=wk.map(e=>e.type+' '+(e.total!=null?e.total.toFixed(1):'?'));
   return { weekId, start:mon, end:sun, focusSecs, focusHours:Math.round(focusSecs/360)/10,
-           topicsFixed, tasksDone, reviews, netCount:wk.length,
+           topicsFixed, tasksDone, netCount:wk.length,
            netLast: lastEx?lastEx.total:null, netType: lastEx?lastEx.type:null,
            pagesRead, gymExCount:gymEx.length, gymMpWk, calDone, soruCount, examList };
 }
@@ -10114,7 +9982,7 @@ function maybeShowWeeklyReport(){
     _weeklyShownSet(wid);                  // göstermeden ÖNCE işaretle (idempotent — tek sefer)
     S.lastWeeklyReportShown=wid;           // arşiv/uyumluluk için S'de de tut
     const rep=generateWeeklyReport(wid);
-    if(rep.focusSecs<=0 && !rep.topicsFixed && !rep.tasksDone && !rep.reviews && !rep.netCount){
+    if(rep.focusSecs<=0 && !rep.topicsFixed && !rep.tasksDone && !rep.netCount){
       save(); return;   // tamamen boş hafta → işaretlendi, modal açma
     }
     if(!S.weeklyReports) S.weeklyReports={};
@@ -10147,7 +10015,6 @@ function renderWeeklyReportInto(weekId){
     row('📝 Çözülen soru', (r.soruCount||0))+
     row('🧾 Deneme', (r.netCount||0)+((r.examList&&r.examList.length)?(' <span style="font-size:8px;color:var(--yellow)">('+r.examList.slice(0,4).join(' · ')+')</span>'):''))+
     row('🌳 Düzeltilen konu', (r.topicsFixed||0))+
-    row('🧠 Yapılan tekrar', (r.reviews||0))+
     row('📅 Takvim görevi', (r.calDone||0))+
     row('📖 Okunan sayfa', (r.pagesRead||0))+
     row('🏋 Egzersiz', (r.gymExCount||0)+((r.gymMpWk)?(' <span style="font-size:8px;color:#ff9e64">(+'+r.gymMpWk+' MP)</span>'):''))+
@@ -10968,18 +10835,17 @@ function drawNumericChart(h,cid){
 // RENDER ALL
 // ════════════════════════════════════════
 function renderAll(){
-  renderXP(); renderStreak(); renderBoss(); updateWaterUI(); renderYksCountdown(); try{ renderSrsBadge(); }catch(e){}
+  renderXP(); renderStreak(); renderBoss(); updateWaterUI(); renderYksCountdown(); try{ renderHqToday(); }catch(e){}
+  renderTodos();
   try{ renderInvIcon(); }catch(e){}
   try{ renderHqCalTasks(); }catch(e){}   // v7.37.1 fix: açılışta Bugünün Programı boş kalıyordu
-  try{ renderSessionType(); renderIdealDuration(); renderCoeffEditor(); renderBank(); }catch(e){}
+  try{ renderSessionType(); renderIdealDuration(); }catch(e){}
   renderTimer(); renderLog(); renderBadges(); renderTasks(); renderCumulative();
   renderHabits(); renderStats(); renderShop(); renderBoostBanner();
   try{ if(g('page-reading')&&g('page-reading').classList.contains('visible')) renderReading(); }catch(e){}   // v7.85: arka plan sync gelince okuma salonu da tazelensin (16 syf tablette 0 gorunuyordu)
   // v7.85: arka plan sync gelince o an ACIK olan veri sayfasi da tazelensin (stale ekran bug sinifi)
   try{ if(g('page-gym')&&g('page-gym').classList.contains('visible')) renderGym(); }catch(e){}
   try{ if(g('page-calendar')&&g('page-calendar').classList.contains('visible')) renderCalendar(); }catch(e){}
-  try{ if(g('page-currmap')&&g('page-currmap').classList.contains('visible')) renderCurrMap(true); }catch(e){}
-  try{ if(g('page-srs')&&g('page-srs').classList.contains('visible')) renderSrs(); }catch(e){}
   try{ if(g('page-exam')&&g('page-exam').classList.contains('visible')) renderExam(); }catch(e){}
   try{ if(g('page-concept')&&g('page-concept').classList.contains('visible')) renderConcepts(); }catch(e){}
   renderRestDayUI();
@@ -11096,9 +10962,9 @@ function getSubjectTotals(n){
 }
 
 // ════════════════════════════════════════
-// 🗺 MÜFREDAT HARİTASI — tohum liste + durum döngüsü + yanlış-konu damgası
+// YKS KONU LİSTESİ — Net Takip'teki yanlış konu önerileri
 // ════════════════════════════════════════
-const CURR_SEED={
+const TOPIC_SUGGESTIONS={
 'TYT Türkçe':['Sözcükte Anlam','Söz Yorumu','Deyim ve Atasözü','Cümlede Anlam','Paragraf','Paragrafta Anlatım Teknikleri','Paragrafta Düşünceyi Geliştirme','Paragrafta Yapı','Ses Bilgisi','Yazım Kuralları','Noktalama İşaretleri','Sözcükte Yapı','İsimler','Zamirler','Sıfatlar','Zarflar','Edat-Bağlaç-Ünlem','Fiiller','Fiilde Çatı','Fiilimsi','Cümlenin Ögeleri','Cümle Türleri','Anlatım Bozukluğu'],
 'TYT Matematik':['Temel Kavramlar','Sayı Basamakları','Bölme-Bölünebilme','EBOB-EKOK','Rasyonel Sayılar','Basit Eşitsizlikler','Mutlak Değer','Üslü Sayılar','Köklü Sayılar','Çarpanlara Ayırma','Oran-Orantı','Denklem Çözme','Problemler: Sayı-Kesir','Problemler: Yaş','Problemler: İşçi-Havuz','Problemler: Hareket','Problemler: Yüzde-Kâr/Zarar','Problemler: Karışım','Problemler: Grafik-Tablo','Kümeler','Fonksiyonlar','Polinomlar','2. Dereceden Denklemler','Permütasyon-Kombinasyon','Binom','Olasılık','Veri-İstatistik'],
 'TYT Geometri':['Doğruda Açılar','Üçgende Açılar','Özel Üçgenler','Açıortay-Kenarortay','Üçgende Benzerlik','Üçgende Alan','Açı-Kenar Bağıntıları','Çokgenler','Dörtgenler','Yamuk','Paralelkenar','Eşkenar Dörtgen-Deltoid','Dikdörtgen-Kare','Çember ve Daire','Katı Cisimler','Analitik: Nokta-Doğru'],
@@ -11114,79 +10980,6 @@ const CURR_SEED={
 'AYT Kimya':['Modern Atom Teorisi','Gazlar','Sıvı Çözeltiler-Çözünürlük','Tepkimelerde Enerji','Tepkime Hızı','Kimyasal Denge','Asit-Baz Dengesi','Çözünürlük Dengesi','Elektrokimya','Karbon Kimyasına Giriş','Hidrokarbonlar','Fonksiyonel Gruplar','Enerji Kaynakları'],
 'AYT Biyoloji':['Sinir Sistemi','Endokrin Sistem','Duyu Organları','Destek-Hareket Sistemi','Sindirim Sistemi','Dolaşım-Bağışıklık','Solunum Sistemi','Boşaltım Sistemi','Üreme ve Gelişim','Komünite-Popülasyon Ekolojisi','Nükleik Asitler','Protein Sentezi','Canlılık ve Enerji (ATP)','Fotosentez-Kemosentez','Hücresel Solunum','Bitki Biyolojisi','Canlılar ve Çevre'],
 };
-let _cmEdit=false;
-function _cm(){
-  if(!S.currMap){
-    S.currMap={};
-    Object.keys(CURR_SEED).forEach(d=>{ S.currMap[d]=CURR_SEED[d].map(n=>({n, st:0})); });
-    save();
-  }
-  return S.currMap;
-}
-function _cmFlag(topicName){
-  // Deneme Ağacı'nda düzeltilmemiş, adı benzeşen yanlış var mı?
-  const tn=topicName.toLowerCase();
-  return Object.values(S.wrongTopics||{}).some(w=>{
-    if(w.fixed) return false;
-    const wn=(w.name||'').toLowerCase();
-    return wn && (tn.includes(wn)||wn.includes(tn));
-  });
-}
-function cmCycle(d,i){
-  const m=_cm(); const it=(m[d]||[])[i]; if(!it) return;
-  it.st=((it.st||0)+1)%3;
-  save(); renderCurrMap(d);
-}
-function cmDel(ev,d,i){
-  if(ev) ev.stopPropagation();
-  const m=_cm(); if(!m[d]) return;
-  m[d].splice(i,1);
-  save(); renderCurrMap(d);
-}
-function cmAdd(ev,d){
-  const inp=g('cm-add-'+d.replace(/[^a-zA-Z]/g,'')); 
-  const name=(inp&&inp.value||'').trim(); if(!name){ notify('Konu adı gir'); return; }
-  const m=_cm(); m[d]=m[d]||[];
-  m[d].push({n:name.slice(0,60), st:0});
-  if(inp) inp.value='';
-  save(); renderCurrMap(d);
-}
-function cmEditToggle(){ _cmEdit=!_cmEdit; const b=g('cm-edit-btn'); if(b){ b.style.color=_cmEdit?'var(--red)':''; b.style.borderColor=_cmEdit?'var(--red)':''; } renderCurrMap(); }
-const _cmOpen={};
-function renderCurrMap(keepOpen){
-  const box=g('cm-list'); if(!box) return;
-  const m=_cm();
-  if(keepOpen) _cmOpen[keepOpen]=true;
-  let tot=0, sc=0;
-  let html='';
-  Object.keys(m).forEach(d=>{
-    const items=m[d]||[];
-    const pts=items.reduce((a,it)=>a+(it.st===2?1:(it.st===1?0.5:0)),0);
-    tot+=items.length; sc+=pts;
-    const pct=items.length?Math.round(pts/items.length*100):0;
-    const idSafe=d.replace(/[^a-zA-Z]/g,'');
-    html+='<div class="cm-sec'+(_cmOpen[d]?' open':'')+'" id="cmsec-'+idSafe+'">'+
-      '<div class="cm-head" onclick="cmToggleSec(\''+d.replace(/'/g,"\\'")+'\')">'+
-        '<span style="font-size:10px;color:var(--white);letter-spacing:1px;font-weight:600;min-width:110px">'+d+'</span>'+
-        '<div class="cm-bar"><div style="width:'+pct+'%"></div></div>'+
-        '<span style="font-size:9px;color:'+(pct>=80?'var(--green)':(pct>=40?'var(--yellow)':'var(--muted)'))+';font-family:Orbitron,monospace;min-width:34px;text-align:right">%'+pct+'</span>'+
-      '</div>'+
-      '<div class="cm-chips">'+
-        items.map((it,i)=>{
-          const flag=_cmFlag(it.n);
-          return '<span class="cm-chip st'+(it.st||0)+'" onclick="cmCycle(\''+d.replace(/'/g,"\\'")+'\','+i+')">'+
-            (it.st===2?'🟢':(it.st===1?'🟡':'⚪'))+' '+_he(it.n)+(flag?' <span style="color:var(--red)">🔻</span>':'')+
-            (_cmEdit?('<span class="cm-x" onclick="cmDel(event,\''+d.replace(/'/g,"\\'")+'\','+i+')">✕</span>'):'')+
-          '</span>';
-        }).join('')+
-        (_cmEdit?('<span style="display:inline-flex;gap:4px;width:100%;margin-top:6px"><input class="inp" id="cm-add-'+idSafe+'" placeholder="yeni konu..." style="flex:1;min-height:28px;font-size:9px;padding:4px 8px" onclick="event.stopPropagation()"><button class="btn" style="min-height:28px;padding:2px 10px;font-size:9px" onclick="cmAdd(event,\''+d.replace(/'/g,"\\'")+'\')">＋</button></span>'):'')+
-      '</div>'+
-    '</div>';
-  });
-  box.innerHTML=html;
-  const ct=g('cm-total'); if(ct) ct.textContent='KAPSAMA %'+(tot?Math.round(sc/tot*100):0);
-}
-function cmToggleSec(d){ _cmOpen[d]=!_cmOpen[d]; renderCurrMap(); }
 
 // ── 🎯 ZERO ERRORS: sabah plan anlık görüntüsü — gün içi silme hile sayılır ──
 function _ensureZeroPlan(){
@@ -11808,6 +11601,190 @@ setInterval(()=>{
 }, 1000);
 
 // ════════════════════════════════════════
+// NOT DEFTERİ — HQ'dan eklenir, her sekmede ekranın sağındaki gömülü sekmeden açılır
+// ════════════════════════════════════════
+function renderTodos(){
+  const all=S.todos||[], open=all.filter(t=>!t.done).length;
+  const html=all.slice().sort((a,b)=>(a.done?1:0)-(b.done?1:0) || (b.at||0)-(a.at||0)).map(t=>
+    '<div class="todo-item'+(t.done?' done':'')+'">'+
+      '<button type="button" class="todo-check" role="checkbox" aria-checked="'+!!t.done+'" onclick="todoToggle(\''+_he(t.id)+'\')"><i>'+(t.done?'✓':'')+'</i><span>'+_he(t.text)+'</span></button>'+
+      '<button type="button" class="todo-del" onclick="todoDelete(\''+_he(t.id)+'\')" aria-label="Notu sil">✕</button>'+
+    '</div>').join('');
+  document.querySelectorAll('.todo-list').forEach(el=>{ el.innerHTML=html; });
+  document.querySelectorAll('.todo-empty').forEach(el=>{ el.style.display=all.length?'none':'block'; });
+  g('todo-tab').classList.toggle('has', all.length>0);
+  g('todo-tab-count').textContent=open||'✓';
+  if(!all.length) todoPanel(false);
+}
+function todoAdd(ev){
+  ev.preventDefault();
+  const inp=ev.target.querySelector('input'), text=inp.value.trim(); if(!text) return;
+  const now=Date.now();
+  S.todos=S.todos||[]; S.todos.push({ id:'t'+now+Math.random().toString(36).slice(2,6), text:text.slice(0,200), done:false, at:now, ut:now });
+  inp.value=''; save(); renderTodos();
+}
+function todoToggle(id){
+  const t=(S.todos||[]).find(x=>x.id===id); if(!t) return;
+  t.done=!t.done; t.ut=Date.now(); save(); renderTodos();
+}
+function todoDelete(id){
+  S.todoTombs=(S.todoTombs||[]).concat(id).slice(-300);
+  S.todos=(S.todos||[]).filter(x=>x.id!==id); save(); renderTodos();
+}
+function todoPanel(open){
+  g('todo-panel').classList.toggle('open', open);
+  g('todo-tab').setAttribute('aria-expanded', String(open));
+}
+document.addEventListener('pointerdown',(e)=>{ if(!e.target.closest('#todo-panel,#todo-tab')) todoPanel(false); });
+document.addEventListener('keydown',(e)=>{ if(e.key==='Escape'){ todoPanel(false); lbCloseProfile(); } });
+
+// ════════════════════════════════════════
+// LEADERBOARD — herkes kendi özetini leaderboard/{uid} dokümanına yazar.
+// Doküman bu haftayı ve geçen haftayı birlikte taşır; pazartesi sıfırlaması hafta kimliğinin
+// değişmesiyle kendiliğinden olur, geçen haftanın tablosu kaybolmaz.
+// ════════════════════════════════════════
+const LB_PUBLISH_MS=120000, LB_CACHE_MS=60000, LB_LIMIT=100;
+const _lb={ tab:'week', data:{}, profiles:{}, lastJson:'', lastPub:0, pubT:null, req:0 };
+function _lbCol(){ return _sync.db.collection('leaderboard'); }
+function _lbPrevWeekId(){ const d=_mondayOf(new Date()); d.setDate(d.getDate()-7); return _dstr(d); }
+// Hafta + puan tek sayıda: tek alanlı sorguyla "şu haftanın en yüksek puanlıları" (bileşik indeks gerekmez)
+function _lbKey(weekId, points){ return Number(weekId.replace(/-/g,''))*1e6+Math.min(999999,points); }
+function _lbSubjects(rows){
+  const m={};
+  rows.forEach(([name,q,s])=>{ const n=_canonSubj(name)||'Genel'; const r=m[n]=m[n]||{n,q:0,s:0}; r.q+=Number(q)||0; r.s+=Math.round(Number(s)||0); });
+  return Object.values(m).filter(r=>r.q>0||r.s>0).sort((a,b)=>b.q*_coeff(b.n)-a.q*_coeff(a.n) || b.s-a.s).slice(0,40);
+}
+function _lbTotals(subj){ return { questions:subj.reduce((a,r)=>a+r.q,0), points:subj.reduce((a,r)=>a+r.q*_coeff(r.n),0) }; }
+function _lbWeek(weekId){
+  const [mon,sun]=_weekRange(weekId), dates=_datesInRange(mon,sun);
+  const days=dates.map(d=>Math.round(_focusSecsFor(d)));
+  const subj=_lbSubjects([].concat(
+    (S.prodSessions||[]).filter(p=>p.date>=mon&&p.date<=sun).map(p=>[p.subject,p.questions,0]),
+    ...dates.map(d=>Object.entries((S.subjectLog||{})[d]||{}).map(([n,s])=>[n,0,s]))));
+  return Object.assign({ id:weekId, secs:days.reduce((a,b)=>a+b,0), days, subj }, _lbTotals(subj));
+}
+function _lbAll(){
+  const subj=_lbSubjects([].concat(
+    Object.entries(S.questionLog||{}).map(([n,q])=>[n,q,0]),
+    ...Object.values(S.subjectLog||{}).map(m=>Object.entries(m||{}).map(([n,s])=>[n,0,s]))));
+  return Object.assign({ id:'all', secs:Math.round(S.cumFocusSecs||0), days:[], subj }, _lbTotals(subj));
+}
+function _lbDoc(){
+  const week=_lbWeek(_weekId(new Date())), prev=_lbWeek(_lbPrevWeekId()), all=_lbAll();
+  return { nick:S.nick, nickLower:S.nick.toLocaleLowerCase('tr-TR'), tier:getTier().name,
+    streak:S.dayStreak||0, best:Math.max(S.bestStreak||0,S.dayStreak||0),
+    weekKey:_lbKey(week.id,week.points), prevKey:_lbKey(prev.id,prev.points), allPoints:all.points, week, prev, all };
+}
+// Bulut yazımının ardından çağrılır; içerik değişmediyse yazmaz, en sık 2 dakikada bir yazar
+function _lbPublish(force){
+  if(!_sync.ready || !_sync.uid || !S.nick) return Promise.resolve();
+  const doc=_lbDoc(), json=JSON.stringify(doc);
+  if(json===_lb.lastJson) return Promise.resolve();
+  const wait=LB_PUBLISH_MS-(Date.now()-_lb.lastPub);
+  if(!force && wait>0){
+    if(!_lb.pubT) _lb.pubT=setTimeout(()=>{ _lb.pubT=null; _lbPublish(true).catch(e=>console.warn(e)); }, wait);
+    return Promise.resolve();
+  }
+  clearTimeout(_lb.pubT); _lb.pubT=null; _lb.lastPub=Date.now();
+  doc.updatedAt=firebase.firestore.FieldValue.serverTimestamp();
+  return _lbCol().doc(_sync.uid).set(doc).then(()=>{ _lb.lastJson=json; });
+}
+function _lbErr(e){
+  if(e && e.code==='permission-denied') return 'Leaderboard erişimi kapalı. Firebase konsolunda Firestore kurallarının güncellenmesi gerekiyor (firestore.rules).';
+  return 'Leaderboard yüklenemedi. İnternet bağlantını kontrol edip yenile.';
+}
+function _lbFetch(tab){
+  const rows=(snap,pick)=>snap.docs.map(d=>{ const x=d.data(); _lb.profiles[d.id]=x; return { uid:d.id, nick:x.nick, p:x[pick]||{} }; });
+  const rank=list=>list.map(r=>({ uid:r.uid, nick:r.nick, points:Number(r.p.points)||0, secs:Number(r.p.secs)||0, days:Array.isArray(r.p.days)?r.p.days.map(Number):[] }))
+    .filter(r=>r.points>0||r.secs>0).sort((a,b)=>b.points-a.points||b.secs-a.secs);
+  if(tab==='all') return _lbCol().orderBy('allPoints','desc').limit(LB_LIMIT).get().then(s=>({ all:rank(rows(s,'all')) }));
+  const week=_weekId(new Date()), prev=_lbPrevWeekId();
+  const top=(field,id)=>_lbCol().where(field,'>=',_lbKey(id,0)).where(field,'<=',_lbKey(id,999999)).orderBy(field,'desc').limit(LB_LIMIT).get();
+  // Geçen hafta = bu hafta uygulamayı açanların 'prev'i + henüz açmayanların hâlâ 'week' alanında duran haftası
+  return Promise.all([top('weekKey',week), top('prevKey',prev), top('weekKey',prev)])
+    .then(([w,p,stale])=>({ week:rank(rows(w,'week')), prev:rank(rows(p,'prev').concat(rows(stale,'week'))) }));
+}
+function _lbTable(list, kind){
+  const todayIx=(new Date().getDay()+6)%7, isWeek=kind==='week', isAll=kind==='all';
+  const head='<div class="lb-row cols'+(isAll?' all':'')+'"><span>#</span><span>Takma ad</span>'+(isAll?'':'<span>Pzt–Paz</span>')+'<span class="lb-num">Süre</span><span class="lb-num">Puan</span></div>';
+  return head+list.map((r,i)=>{
+    const max=Math.max(1,...r.days);
+    const bars=isAll?'':'<span class="lb-days" aria-hidden="true">'+r.days.slice(0,7).map((s,ix)=>'<i'+(isWeek&&ix===todayIx?' class="now"':'')+' style="height:'+Math.round((s||0)/max*100)+'%"></i>').join('')+'</span>';
+    const sub=isWeek?'<small>Bugün '+fmtHM(r.days[todayIx]||0)+'</small>':'';
+    return '<button class="lb-row'+(isAll?' all':'')+(i===0?' first':'')+(r.uid===_sync.uid?' me':'')+'" data-uid="'+_he(r.uid)+'" onclick="lbOpenProfile(this.dataset.uid,\''+kind+'\')">'+
+      '<span class="lb-rank">'+(i+1)+'</span><span class="lb-who"><b>'+_he(r.nick)+'</b>'+sub+'</span>'+bars+
+      '<span class="lb-num">'+fmtHM(r.secs)+'</span><span class="lb-num lb-pts">'+r.points.toLocaleString('tr-TR')+'</span></button>';
+  }).join('');
+}
+function _lbSection(title, range, list, kind, empty){
+  return '<div class="block"><div class="lb-title"><span>'+title+'</span><small>'+range+'</small></div>'+
+    (list.length?_lbTable(list,kind):'<p class="lb-msg">'+empty+'</p>')+'</div>';
+}
+function _lbRender(){
+  const d=_lb.data[_lb.tab]; if(!d) return;
+  const range=id=>{ const [a,b]=_weekRange(id); return fmtDate(a)+' – '+fmtDate(b); };
+  g('lb-body').innerHTML = _lb.tab==='all'
+    ? _lbSection('Tüm zamanlar','',d.all,'all','Henüz kimsenin kaydı yok.')
+    : _lbSection('Bu hafta',range(_weekId(new Date())),d.week,'week','Bu hafta henüz kimse çalışmadı. İlk seansı bitiren birinci olur.')+
+      _lbSection('Geçen hafta',range(_lbPrevWeekId()),d.prev,'prev','Geçen haftaya ait kayıt yok.');
+}
+function renderLeaderboard(force){
+  if(!S.nick){ lbEditNick(true); return; }
+  g('lb-gate').style.display='none'; g('lb-main').style.display='block';
+  g('lb-my-nick').textContent=S.nick;
+  ['week','all'].forEach(t=>g('lb-tab-'+t).classList.toggle('active', t===_lb.tab));
+  const tab=_lb.tab, cached=_lb.data[tab], wid=_weekId(new Date());
+  if(cached && cached.wid===wid){ _lbRender(); if(!force && Date.now()-cached.at<LB_CACHE_MS) return; }
+  else g('lb-body').innerHTML='<div class="block lb-msg">Yükleniyor…</div>';
+  if(!_sync.ready || !_sync.uid){ g('lb-body').innerHTML='<div class="block lb-msg">Leaderboard için giriş yapman gerekiyor.</div>'; return; }
+  const req=++_lb.req;
+  _lbPublish(true).then(()=>_lbFetch(tab)).then(d=>{
+    _lb.data[tab]=Object.assign(d,{ at:Date.now(), wid });
+    if(req===_lb.req) _lbRender();
+  }).catch(e=>{ console.warn(e); if(req===_lb.req) g('lb-body').innerHTML='<div class="block lb-msg" role="alert">'+_lbErr(e)+'</div>'; });
+}
+function lbTab(t){ _lb.tab=t; renderLeaderboard(); }
+function lbEditNick(on){
+  if(!on){ renderLeaderboard(); return; }
+  g('lb-main').style.display='none'; g('lb-gate').style.display='block';
+  g('lb-nick-cancel').style.display=S.nick?'':'none';
+  g('lb-nick-msg').textContent=''; g('lb-nick-inp').value=S.nick||''; g('lb-nick-inp').focus();
+}
+function lbSaveNick(ev){
+  ev.preventDefault();
+  const nick=g('lb-nick-inp').value.trim().replace(/\s+/g,' '), msg=g('lb-nick-msg'), btn=g('lb-nick-btn');
+  const len=[...nick].length;
+  if(len<2 || len>20){ msg.textContent='Takma ad 2–20 karakter olmalı.'; return; }
+  if(!_sync.ready || !_sync.uid){ msg.textContent='Takma ad belirlemek için giriş yapman gerekiyor.'; return; }
+  btn.disabled=true; msg.textContent='';
+  _lbCol().where('nickLower','==',nick.toLocaleLowerCase('tr-TR')).limit(2).get().then(s=>{
+    if(s.docs.some(d=>d.id!==_sync.uid)){ msg.textContent='"'+nick+'" kullanılıyor. Başka bir takma ad seç.'; return; }
+    S.nick=nick; S.nickUt=Date.now(); _lb.data={}; save(); renderLeaderboard(true);
+  }).catch(e=>{ msg.textContent=_lbErr(e); }).finally(()=>{ btn.disabled=false; });
+}
+function lbOpenProfile(uid, kind){
+  const d=_lb.profiles[uid]; if(!d) return;
+  const zero={ points:0, questions:0, secs:0, days:[], subj:[] }, wid=_weekId(new Date()), pid=_lbPrevWeekId();
+  const byId=id=>[d.week,d.prev].find(p=>p&&p.id===id)||zero;
+  const p=kind==='all'?(d.all||zero):byId(kind==='week'?wid:pid);
+  const num=v=>(Number(v)||0).toLocaleString('tr-TR');
+  const days=(Array.isArray(p.days)?p.days:[]).slice(0,7).map(Number), max=Math.max(1,...days);
+  const subj=(Array.isArray(p.subj)?p.subj:[]).slice(0,40);
+  g('lb-card').innerHTML=
+    '<div class="lb-head"><span class="lb-nick">'+_he(d.nick)+'</span><button class="btn" onclick="lbCloseProfile()" aria-label="Kapat">✕</button></div>'+
+    '<p class="lb-msg" style="margin-bottom:12px">'+_he(d.tier)+', '+num(d.streak)+' gün streak (en iyi '+num(d.best)+')</p>'+
+    '<div class="lb-tabs" style="grid-template-columns:repeat(3,1fr)">'+[['week','Bu hafta'],['prev','Geçen hafta'],['all','Tüm zamanlar']].map(([k,l])=>
+      '<button class="lb-tab'+(k===kind?' active':'')+'" data-uid="'+_he(uid)+'" onclick="lbOpenProfile(this.dataset.uid,\''+k+'\')">'+l+'</button>').join('')+'</div>'+
+    '<div class="lb-sum"><div><b>'+num(p.points)+'</b>puan</div><div><b>'+num(p.questions)+'</b>soru</div><div><b>'+fmtHM(Number(p.secs)||0)+'</b>çalışma</div></div>'+
+    (days.length?'<div class="lb-week">'+days.map((s,i)=>'<div><span>'+((s||0)/3600).toFixed(1)+'s</span><i style="height:'+Math.round((s||0)/max*44)+'px"></i><span>'+['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'][i]+'</span></div>').join('')+'</div>':'')+
+    (subj.length?'<div class="lb-subj cols"><span>Ders</span><span class="lb-num">Soru</span><span class="lb-num">Süre</span><span class="lb-num">Puan</span></div>'+
+      subj.map(r=>'<div class="lb-subj"><span>'+_he(r.n)+'</span><span class="lb-num">'+num(r.q)+'</span><span class="lb-num">'+fmtHM(Number(r.s)||0)+'</span><span class="lb-num lb-pts">'+num((Number(r.q)||0)*_coeff(r.n))+'</span></div>').join('')
+      :'<p class="lb-msg">Bu dönemde ders kaydı yok.</p>');
+  g('lb-modal').style.display='flex';
+}
+function lbCloseProfile(){ g('lb-modal').style.display='none'; }
+
+// ════════════════════════════════════════
 // SERVICE WORKER
 // ════════════════════════════════════════
 let _swReg = null;
@@ -11838,9 +11815,31 @@ function _deviceId(){
 }
 function setSyncStatus(txt){ const e=g('sync-status'); if(e) e.textContent=txt; }
 
-// ── GİRİŞ KİLİDİ: yalnızca bu hesap(lar) uygulamayı açabilir ──
-const ALLOWED_UIDS = ['pjhvN5VDYYeqPQVtxPJRKMOgGHF2'];
-function _isAllowedUid(uid){ return ALLOWED_UIDS.indexOf(String(uid||''))>=0; }
+// ── HESAP ↔ CİHAZ: aynı cihazda farklı hesap açılırsa veriler birbirine karışmaz ──
+// v8.0 öncesinde yalnızca bu hesap giriş yapabiliyordu → sahibi yazılmamış eski yerel veri ona aittir
+const LEGACY_OWNER_UID = 'pjhvN5VDYYeqPQVtxPJRKMOgGHF2';
+// true → cihazdaki veri bu hesabın. false → veri değiştirildi (sayfa yenileniyor) ya da giriş iptal edildi.
+function _claimDevice(uid){
+  if(_storedOwner()!==_owner){ location.reload(); return false; }
+  const hasData=(S.totalXp||0)>0 || (S.cumFocusSecs||0)>0;
+  const owner=_owner || (hasData?LEGACY_OWNER_UID:uid);
+  if(owner===uid){ if(!_owner){ localStorage.setItem(_OWNER_KEY,uid); _owner=uid; } return true; }
+  // önceki hesabın verisini bu cihazda ayrı sakla (yer yetmezse yalnızca arkaplan resimleri olmadan)
+  const stash=SK+'@'+owner;
+  try{ localStorage.setItem(stash, JSON.stringify(S)); }
+  catch(e){
+    try{ localStorage.setItem(stash, JSON.stringify(Object.assign({},S,{background:undefined}))); }
+    catch(e2){ _authMsg('Bu cihazda yer kalmadığı için önceki hesabın verisi saklanamadı. Önceki hesapla girip yedek al, sonra tekrar dene.'); _sync.auth.signOut(); return false; }
+  }
+  let mine=null; try{ mine=JSON.parse(localStorage.getItem(SK+'@'+uid)); }catch(e){}
+  clearInterval(timerIv); timerRunning=false; timerEndAt=null;
+  S=Object.assign(defState(), mine);
+  localStorage.setItem(_OWNER_KEY,uid); _owner=uid;
+  localStorage.setItem(SK, JSON.stringify(S));
+  localStorage.removeItem(SK+'@'+uid);
+  location.reload();
+  return false;
+}
 function showAuth(){ const o=g('auth-overlay'); if(o) o.style.display='flex'; }
 function hideAuth(){ const o=g('auth-overlay'); if(o) o.style.display='none'; }
 // Senkron yükleme göstergesi (buluttan çekerken)
@@ -11851,6 +11850,19 @@ function _authMsg(t){ const e=g('auth-msg'); if(e) e.textContent=t||''; }
 // Çevrimdışı atlama kaldırıldı — giriş zorunlu. (Eski skip bayrağı temizlenir.)
 function authSkip(){ try{localStorage.removeItem('oc_sync_skip');}catch(e){} }
 
+const _AUTH_ERR={
+  'auth/email-already-in-use':'Bu e-postayla zaten bir hesap var. Giriş yap.',
+  'auth/invalid-email':'E-posta adresi geçersiz.',
+  'auth/weak-password':'Şifre en az 6 karakter olmalı.',
+  'auth/invalid-credential':'E-posta veya şifre yanlış.',
+  'auth/wrong-password':'E-posta veya şifre yanlış.',
+  'auth/user-not-found':'E-posta veya şifre yanlış.',
+  'auth/too-many-requests':'Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.',
+  'auth/network-request-failed':'İnternet bağlantısı yok.',
+  'auth/operation-not-allowed':'Yeni kayıt Firebase konsolunda kapalı.',
+  'auth/admin-restricted-operation':'Yeni kayıt Firebase konsolunda kapalı.',
+};
+function _authErr(e){ return _AUTH_ERR[e.code] || ('Hata: '+(e.code||e.message)); }
 function authLogin(){
   if(!_sync.auth) return;
   const em=(g('auth-email')||{}).value||'', pw=(g('auth-pass')||{}).value||'';
@@ -11858,16 +11870,16 @@ function authLogin(){
   _authMsg('Giriş yapılıyor…');
   _sync.auth.signInWithEmailAndPassword(em.trim(), pw)
     .then(()=>_authMsg(''))
-    .catch(e=>_authMsg('Hata: '+(e.code||e.message)));
+    .catch(e=>_authMsg(_authErr(e)));
 }
 function authRegister(){
   if(!_sync.auth) return;
   const em=(g('auth-email')||{}).value||'', pw=(g('auth-pass')||{}).value||'';
-  if(!em||pw.length<6){ _authMsg('Şifre en az 6 karakter olmalı.'); return; }
+  if(!em||pw.length<6){ _authMsg('E-postanı ve en az 6 karakterli bir şifre gir.'); return; }
   _authMsg('Hesap oluşturuluyor…');
   _sync.auth.createUserWithEmailAndPassword(em.trim(), pw)
     .then(()=>_authMsg(''))
-    .catch(e=>_authMsg('Hata: '+(e.code||e.message)));
+    .catch(e=>_authMsg(_authErr(e)));
 }
 function authLogout(){
   if(!_sync.auth) return;
@@ -11878,11 +11890,12 @@ function authLogout(){
 // Kümülatif alanlar sync sırasında ASLA geri gitmemeli — cihaz saatine güvenmek
 // yerine bunlarda her zaman max(local, remote) alınır. Böylece bir cihaz eski
 // veriyle yazsa bile XP/süre düşmez.
-const _CUM_GLOBAL = ['totalXp','cumFocusSecs','cumBreakSecs','tasksDoneTotal','bestStreak','spentXp','bankEarnedKurus','bankSpentKurus'];
+const _CUM_GLOBAL = ['totalXp','cumFocusSecs','cumBreakSecs','tasksDoneTotal','bestStreak','spentXp'];
 const _CUM_DAILY  = ['xp','todayFocusSecs','todayBreakSecs','tasksDoneToday','waterCount','sessions','kills'];
 // v7.51.1: aynı tarayıcıda başka sekme diski değiştirirse anında birleş (kayıt kaybı imkânsızlaşır)
 window.addEventListener('storage',(e)=>{
   try{
+    if(_storedOwner()!==_owner){ location.reload(); return; }
     if(e.key!==SK || !e.newValue) return;
     const disk=JSON.parse(e.newValue);
     if(disk && typeof disk==='object' && typeof disk.totalXp!=='undefined'){
@@ -11935,11 +11948,11 @@ function _mergeIncoming(incoming){
   // 🛟 kurtarma anlık görüntüsü: bu cihazdaki taze snapshot, buluttaki bayatına ezdirilmez
   merged._runSess = S._runSess || null;   // v7.70: CİHAZ-YEREL — buluttaki bayat _runSess bir daha dirilmez (22:25 takılma bug'ı)
   merged.restDayEarned = Math.max(Number(S.restDayEarned)||0, Number(incoming.restDayEarned)||0);
-  merged.bankCreditXp = Math.max(Number(S.bankCreditXp)||0, Number(incoming.bankCreditXp)||0);   // v7.95: monoton banka kredisi
+  merged.bankCreditXp = Math.max(Number(S.bankCreditXp)||0, Number(incoming.bankCreditXp)||0);
   merged.restDaySpentDates = [...new Set([].concat(S.restDaySpentDates||[], incoming.restDaySpentDates||[]))].slice(-400);
   merged.restDayTokens = Math.max(0, Math.min(2, merged.restDayEarned - merged.restDaySpentDates.length));   // v7.88: bakiye = kazanilan - harcanan (harcama artik senkronlanir)
   merged.restDayLastGrant = Math.min(Number(merged.dayStreak)||0, Math.max(Number(S.restDayLastGrant)||0, Number(incoming.restDayLastGrant)||0));   // v7.79: streak'i asamaz (stale bilet-engeli diriltilmez)
-  ['srDoneDays','waterGoalDays','zeroDays','earlyDays','interDays'].forEach(function(k){ merged[k]=[...new Set([].concat(S[k]||[], incoming[k]||[]))]; });   // v7.81: başarım günleri union
+  ['waterGoalDays','zeroDays','earlyDays','interDays'].forEach(function(k){ merged[k]=[...new Set([].concat(S[k]||[], incoming[k]||[]))]; });   // v7.81: başarım günleri union
   merged.comebackCount=Math.max(Number(S.comebackCount)||0, Number(incoming.comebackCount)||0);
   // ── 📝 KAYIT DİZİLERİ (v7.50): bayat cihaz diziyi EZEMEZ — birlik (union) merge ──
   // Soru-seansı kayıtları: sid (yoksa içerik anahtarı) üzerinden birleşir; düzenlenmişse yeni ut kazanır.
@@ -11951,7 +11964,7 @@ function _mergeIncoming(incoming){
       map[k]=(!ex || (p.ut||0)>=(ex.ut||0)) ? p : ex;
     });
     merged.prodSessions=Object.values(map).sort((a,b)=> a.date<b.date?-1:a.date>b.date?1:String(a.sid||'').localeCompare(String(b.sid||'')));
-    if(merged.prodSessions.length>300) merged.prodSessions=merged.prodSessions.slice(-300);
+    merged.prodSessions=_trimSessions(merged.prodSessions);
   }catch(e){}
   // Denemeler: id birliği + mezar taşları (silinen geri dirilmesin)
   try{
@@ -12011,6 +12024,22 @@ function _mergeIncoming(incoming){
     Object.entries(S.questionLog||{}).forEach(([k,v])=>{ ql[k]=Math.max(ql[k]||0, Number(v)||0); });
     merged.questionLog=ql;
   }catch(e){}
+  // ── ⏱ DERS SÜRELERİ: gün+ders başına max (eskiden gelen cihaz yereldeki süreleri siliyordu) ──
+  try{
+    const canon=(day)=>{ const o={}; Object.entries(day||{}).forEach(([k,v])=>{ const n=_canonSubj(k); o[n]=(o[n]||0)+(Number(v)||0); }); return o; };
+    const a=S.subjectLog||{}, b=incoming.subjectLog||{}, sl={};
+    new Set(Object.keys(a).concat(Object.keys(b))).forEach(d=>{
+      const o=canon(b[d]); Object.entries(canon(a[d])).forEach(([k,v])=>{ o[k]=Math.max(o[k]||0,v); }); sl[d]=o;
+    });
+    merged.subjectLog=sl;
+  }catch(e){}
+  // ── 📝 NOT DEFTERİ: UNION + mezar taşı; en son değişen kazanır ──
+  try{
+    merged.todoTombs=[...new Set([].concat(S.todoTombs||[], incoming.todoTombs||[]))].slice(-300);
+    merged.todos=_unionArr(S.todos, incoming.todos, merged.todoTombs, x=>x&&x.id, (x,y)=>(x.ut||0)>=(y.ut||0));
+  }catch(e){}
+  // ── 🏆 TAKMA AD: en son belirlenen kazanır ──
+  if((S.nickUt||0)>=(incoming.nickUt||0)){ merged.nick=S.nick||''; merged.nickUt=S.nickUt||0; }
   // ── 📅 TAKVİM olayları: UNION + mezar taşı (ekleme yankıda silinmez) ──
   try{
     merged.calTombs=[...new Set([].concat(S.calTombs||[], incoming.calTombs||[]).map(String))].slice(-300);
@@ -12053,12 +12082,6 @@ function _mergeIncoming(incoming){
     [].concat(incoming.conceptScores||[], S.conceptScores||[]).forEach(x=>{ if(x&&x.ut) sc[x.ut]=x; });
     merged.conceptScores=Object.values(sc).sort((a,b)=>(b.ut||0)-(a.ut||0)).slice(0,60);
   }catch(e){}
-  // ── 🧠 ARALIKLI TEKRAR: UNION + mezar taşı; tekrarı ilerlemiş olan kazanır ──
-  try{
-    merged.srTombs=[...new Set([].concat(S.srTombs||[], incoming.srTombs||[]).map(String))].slice(-200);
-    merged.srItems=_unionArr(S.srItems, incoming.srItems, merged.srTombs, x=>x&&x.id,
-      (a,b)=>{ const la=a.last||'', lb=b.last||''; if(la!==lb) return la>lb; return (a.reps||0)>=(b.reps||0); });
-  }catch(e){}
   // ── ✅ HATIRLATICILAR (tasks): UNION + mezar taşı; tamamlanmış olan kazanır ──
   try{
     merged.taskTombs=[...new Set([].concat(S.taskTombs||[], incoming.taskTombs||[]).map(String))].slice(-200);
@@ -12082,20 +12105,6 @@ function _mergeIncoming(incoming){
     tset.forEach(k=>{ delete wt[k]; });
     merged.wrongTopics=wt;
   }catch(e){}
-  // ── 🗺 MÜFREDAT (currMap, obje→ders dizileri): konular birleşir, durum(st) max ──
-  try{
-    if(incoming.currMap || S.currMap){
-      const cm=Object.assign({}, incoming.currMap||{});
-      Object.entries(S.currMap||{}).forEach(([ders,arr])=>{
-        const inc=cm[ders];
-        if(!inc){ cm[ders]=arr; return; }
-        const byName={}; (inc||[]).forEach(it=>{ if(it&&it.n) byName[it.n]={n:it.n, st:it.st||0}; });
-        (arr||[]).forEach(it=>{ if(!it||!it.n) return; const e=byName[it.n]; byName[it.n]={n:it.n, st:Math.max(e?e.st:0, it.st||0)}; });
-        cm[ders]=Object.values(byName);
-      });
-      merged.currMap=cm;
-    }
-  }catch(e){}
   // ── 🔖 KAYITLI RENKLER + GYM egzersizleri (union, mezarsız) ──
   try{ merged.savedColors=[...new Set([].concat(S.savedColors||[], incoming.savedColors||[]))].slice(0,24); }catch(e){}
   try{
@@ -12104,7 +12113,12 @@ function _mergeIncoming(incoming){
       merged.gym.exTombs=[...new Set([].concat(lg.exTombs||[], ig.exTombs||[]).map(String))].slice(-200);
       merged.gym.exercises=_unionArr(lg.exercises, ig.exercises, merged.gym.exTombs, x=>x&&x.id, (a,b)=>(a.done?1:0)>=(b.done?1:0));
       merged.gym.exLib=_unionArr(lg.exLib, ig.exLib, [], x=>x&&x.name, (a,b)=>true);
-      merged.gym.sleep=_unionArr(lg.sleep, ig.sleep, [], x=>x&&x.d, (a,b)=>(a.ut||0)>=(b.ut||0)).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+      const stomb=Object.assign({}, ig.sleepTombs||{});   // {gece: silinme zamanı} — silindikten sonra yeniden girilen kayıt yaşar
+      Object.entries(lg.sleepTombs||{}).forEach(([d,t])=>{ stomb[d]=Math.max(stomb[d]||0,t); });
+      merged.gym.sleepTombs=Object.fromEntries(Object.entries(stomb).sort((a,b)=>b[1]-a[1]).slice(0,200));
+      merged.gym.sleepRewarded=[...new Set([].concat(lg.sleepRewarded||[], ig.sleepRewarded||[]))].sort().slice(-200);
+      merged.gym.sleep=_unionArr(lg.sleep, ig.sleep, [], x=>x&&x.d, (a,b)=>(a.ut||0)>=(b.ut||0))
+        .filter(x=>(x.ut||0)>(stomb[x.d]||0) || !stomb[x.d]).sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
       merged.gym.sleepGoal=(lg.sleepGoal!=null?lg.sleepGoal:ig.sleepGoal);
       // 📅 haftalık program: UNION + mezar taşı (dow|name anahtarı), düzenlemede ut newest-wins
       try{
@@ -12119,7 +12133,11 @@ function _mergeIncoming(incoming){
           eat(ip.days&&ip.days[dow]); eat(lp.days&&lp.days[dow]);   // ut karar verir; eşitlikte yerel
           const arr=Object.values(map); if(arr.length) days[dow]=arr;
         });
-        merged.gym.program={ days, week:Math.max((lp.week)||1,(ip.week)||1), weekStart:(lp.weekStart||ip.weekStart||null), lastAuto:(((lp.lastAuto||'')>=(ip.lastAuto||''))?lp.lastAuto:ip.lastAuto)||null };
+        // hafta sayacı ve başladığı pazartesi BİRLİKTE taşınır: son sıfırlama > daha yeni pazartesi > büyük hafta
+        // (ayrı ayrı seçilince aynı hafta iki kez sayılıyor, artış olması gerekenden hızlı ilerliyordu)
+        const newer=[(lp.resetAt||0)-(ip.resetAt||0), (lp.weekStart||'')===(ip.weekStart||'')?0:((lp.weekStart||'')>(ip.weekStart||'')?1:-1), (lp.week||1)-(ip.week||1)].find(x=>x!==0)||0;
+        const wp=newer>=0?lp:ip;
+        merged.gym.program={ days, week:wp.week||1, weekStart:wp.weekStart||null, resetAt:wp.resetAt||0, lastAuto:(((lp.lastAuto||'')>=(ip.lastAuto||''))?lp.lastAuto:ip.lastAuto)||null };
         merged.gym.progTombs=tombs;
       }catch(e){}
       merged.gym.depot=Object.assign({}, ig.depot||{}, lg.depot||{});
@@ -12209,7 +12227,7 @@ function _cloudPush(){
     try{ localStorage.setItem(SK, JSON.stringify(S)); }catch(e){}
     const data = JSON.parse(JSON.stringify(S));
     data._device = _deviceId();
-    data._appVer = '7.71.0';
+    data._appVer = APP_VERSION;
     // Firestore doküman limiti 1 MB. ARKAPLAN resimleri (1080×1920, birden çok
     // per-tab) buna sığmaz → cihaz-yerel tutulur, buluta gönderilmez.
     delete data.background;
@@ -12221,7 +12239,7 @@ function _cloudPush(){
     }
     _sync.lastRemoteTs = ts;
     _sync.db.collection('users').doc(_sync.uid).set(data)
-      .then(()=>{ setSyncStatus('☁ Senkron aktif — '+( _sync.email||'' )+' (son: şimdi)'); })
+      .then(()=>{ setSyncStatus('☁ Senkron aktif — '+( _sync.email||'' )+' (son: şimdi)'); _lbPublish().catch(e=>console.warn(e)); })
       .catch(e=>{ setSyncStatus('⚠ Senkron hatası: '+(e&&e.code||e&&e.message||'?')); logErr('SENKRON BAŞARISIZ: '+(e&&e.message||e)); });
   }catch(e){}
 }
@@ -12233,15 +12251,15 @@ window._syncPush = function(){
   _sync.pushT = setTimeout(_cloudPush, (typeof timerRunning!=='undefined' && timerRunning) ? 30000 : 1500);
 };
 
+// a sürümü b'den eski mi (sayısal: 7.100.0 > 7.99.0)
+function _verLt(a,b){
+  const x=String(a).split('.').map(Number), y=String(b).split('.').map(Number);
+  for(let i=0;i<3;i++){ if((x[i]||0)!==(y[i]||0)) return (x[i]||0)<(y[i]||0); }
+  return false;
+}
+let _oldVerWarned='';
 function _onSignedIn(user){
-  // GİRİŞ KİLİDİ: yalnızca izinli UID geçebilir; değilse çıkış yap, kilit açık kalsın
-  if(!_isAllowedUid(user.uid)){
-    _authMsg('⛔ Bu hesap yetkili değil.');
-    showAuth();
-    try{ if(_sync.unsub){ _sync.unsub(); _sync.unsub=null; } }catch(e){}
-    try{ _sync.auth.signOut(); }catch(e){}
-    return;
-  }
+  if(!_claimDevice(user.uid)) return;
   _sync.uid = user.uid; _sync.email = user.email;
   hideAuth();
   showSyncing();   // açılışta buluttan çekerken yükleme göster
@@ -12264,7 +12282,10 @@ function _onSignedIn(user){
       // iki cihazın saati farklı olunca düşük-timestamp'li gerçek güncellemeyi
       // yanlışlıkla atlıyordu ("yazdım, diğerinde görünmedi" sebebi buydu).
       if(d._device === _deviceId()) return;            // kendi yazımızın echo'su
-      try{ if(d._appVer && d._appVer<'7.71.0') addLog('⚠ Diğer cihaz ESKİ sürümde ('+d._appVer+') — güncelle: tam kapat-aç','err'); }catch(e){}
+      if(d._appVer && d._appVer!==_oldVerWarned && _verLt(d._appVer, APP_VERSION)){
+        _oldVerWarned=d._appVer;
+        addLog('⚠ Diğer cihaz ESKİ sürümde ('+d._appVer+') — güncelle: tam kapat-aç','err');
+      }
       _applyRemote(d);
     }, ()=>{});
   }).catch(()=>{ hideSyncing(); setSyncStatus('⚠ Buluta erişilemedi.'); logErr('Buluta erişilemedi — bağlantını kontrol et'); });
@@ -12334,7 +12355,7 @@ loadState();
 // Object.values ile diziye geri kurulur (kayıtlar kaybolmaz, filter patlamaz)
 function _fixArrays(){
   try{
-    ['prodSessions','exams','calEvents','books','srItems','tasks','habits'].forEach(k=>{
+    ['prodSessions','exams','calEvents','books','todos','tasks','habits'].forEach(k=>{
       const v=S[k];
       if(v && !Array.isArray(v) && typeof v==='object'){
         S[k]=Object.values(v).filter(x=>x&&typeof x==='object');
@@ -12364,6 +12385,7 @@ function _recoverRunningSession(){
   else return;
   // ☕ MOLA istisnası: dinlenme uygulama kapaliyken de akar — duvar-saatiyle devam/bitir
   if(rs.mode==='break' && !rs.paused && rs.endAt && rs.lastTick){
+    const now=Date.now();
     const until=Math.min(rs.endAt, now);
     const missedB=Math.floor((until-rs.lastTick)/1000);
     if(missedB>0){ S.todayBreakSecs=(S.todayBreakSecs||0)+missedB; S.cumBreakSecs=(S.cumBreakSecs||0)+missedB; _pendingBreakSecs+=missedB; }
@@ -12427,15 +12449,6 @@ function _tokenClamp(){
   }catch(e){}
 }
 _tokenClamp();
-// 🎁 tek seferlik hediye: yarınki tatil için rest-day jetonu (2026-07-10)
-try{
-  if(!S._giftRest0710){
-    S._giftRest0710=true;
-    const cap=2+Math.floor((charStat('kapasite')||0)/10);
-    if((S.restDayTokens||0)<cap){ S.restDayTokens=(S.restDayTokens||0)+1; notify('🎁 +1 REST-DAY JETONU hediye — iyi tatiller!'); addLog('Hediye: +1 rest-day jetonu (tatil).'); }
-    save();
-  }
-}catch(e){}
 // 🔧 v7.79: streak telafi bug'ı — kırılınca sıfırlanmayan restDayLastGrant/lastGoldStreak yüzünden yeni streak'te
 // Gold kasa (gün 7) ve Rest bileti (gün 6) düşmüyordu. Stale sayaçları hizala + BORÇLU Gold kasayı ver (bilet verme: gün 12'ye ayarla).
 try{
@@ -12463,6 +12476,7 @@ try{
 applyTheme();
 applyBackground('cockpit');
 try { applyCharCosmetics(); } catch(e){}
+g('app-ver').textContent='OVERCLOCK v'+APP_VERSION;
 renderAll();
 refreshNotifSwitch();
 // ⏰ alarm kanalı el sıkışması — GERÇEK açılış kuyruğu (v7.55.3: yanlışlıkla izin
@@ -12470,7 +12484,7 @@ refreshNotifSwitch();
 try{ _upgradeAlarmChannel(); }catch(e){}
 [2000,6000,15000].forEach(ms=>setTimeout(()=>{ try{ _upgradeAlarmChannel(); }catch(e){} }, ms));
 window.addEventListener('resize',()=>{ clearTimeout(window._rdT); window._rdT=setTimeout(()=>{ try{ if(g('page-reading')&&g('page-reading').classList.contains('visible')) renderReading(); }catch(e){} },200); });
-setTimeout(()=>{ try{ const OA=_ocAlarm(); if(OA) OA.cancel(); }catch(e){} }, 3000);   // eski ön-kurulum kalıntısı temizliği
+setTimeout(()=>{ try{ const OA=_ocAlarm(); if(OA) OA.cancel(); }catch(e){} try{ _cancelRetiredSrsNotif(); }catch(e){} }, 3000);   // eski ön-kurulum kalıntısı temizliği
 try{ _marketTick(); }catch(e){}
 setTimeout(()=>{ try{ addLog('📟 Durum: native='+_isNative()+' · köprü='+(!!window.Capacitor)+' · LN='+(!!_capNotif())+' · kanal='+_NCH_TIMER); }catch(e){} }, 16000);
 // initial reminder & aggro check on open
@@ -12479,7 +12493,6 @@ try { reminderTick(); bossAggroTick(); } catch(e){}
 try { cancelBossNotification(); } catch(e){}
 // schedule any pending reminder-time notifications (OS-level alarms in APK; web setTimeout fallback)
 try { rescheduleAllReminders(); } catch(e){}
-try { scheduleSrsNotification(); } catch(e){}
 try { scheduleHabitReminders(); } catch(e){}
 try { scheduleCalendarReminders(); } catch(e){}
 // ── v7.36: ders-adı onarımı (kısa 'AYT Kim' değerleri tam ada çevrilir, puanlar yeniden hesaplanır) ──
@@ -12523,7 +12536,7 @@ try { _purgePoisonedSyncCache(); } catch(e){}
 try { initSync(); } catch(e){}
 // Açılışta önce sayacın tam ekran halini göster (kapatınca HQ'ya dönülür)
 try { enterFullscreen(); } catch(e){}
-addLog('OVERCLOCK v7.98.0 başlatıldı.');
+addLog('OVERCLOCK v'+APP_VERSION+' başlatıldı.');
 </script>
 </body>
 </html>

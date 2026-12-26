@@ -6,16 +6,8 @@
    3) Sana verilen "firebaseConfig" nesnesindeki değerleri buraya yapıştır
    4) Build → Authentication → Sign-in method → "Email/Password" → Enable
    5) Build → Firestore Database → Create database → Production mode
-   6) Firestore → Rules sekmesine şunu yapıştır ve Publish et:
-
-        rules_version = '2';
-        service cloud.firestore {
-          match /databases/{database}/documents {
-            match /users/{uid} {
-              allow read, write: if request.auth != null && request.auth.uid == uid;
-            }
-          }
-        }
+   6) Firestore → Rules sekmesine bu repodaki firestore.rules dosyasının
+      tamamını yapıştır ve Publish et (senkron + leaderboard izinleri)
 
    Aşağıdaki alanlar BOŞ kalırsa uygulama eskisi gibi sadece yerel
    (localStorage) çalışır — hiçbir şey bozulmaz. Doldurunca senkron açılır.

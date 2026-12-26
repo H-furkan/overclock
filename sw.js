@@ -1,18 +1,36 @@
 // OVERCLOCK service worker — offline cache + scheduled (background) notifications
-const CACHE = 'overclock-v7-98-0';
+const CACHE = 'overclock-v8-0-0';
+const STATIC_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => self.skipWaiting());
 
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+// Eski sürümlerin cache'lerini sil: hiç silinmedikleri için cihazda GB'larca birikiyordu.
+// Kullanıcı verisi burada değil (localStorage + Firestore), silinmesinden etkilenmez.
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  const names = await caches.keys();
+  await Promise.all(names.filter(n => n !== CACHE).map(n => caches.delete(n)));
+  await self.clients.claim();
+})()));
+
+// Yalnızca uygulamanın kendi dosyaları, fontlar ve Firebase kütüphanesi önbelleğe alınır.
+// Firestore'un canlı senkron istekleri de GET'tir ve her birinin adresi farklıdır:
+// onları önbelleğe yazmak depolamayı sınırsız büyütür.
+function isCacheable(url) {
+  return url.origin === self.location.origin
+    || STATIC_HOSTS.includes(url.hostname)
+    || (url.hostname === 'www.gstatic.com' && url.pathname.startsWith('/firebasejs/'));
+}
 
 // Network-first, fall back to cache (keeps the app usable offline)
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
+  if (e.request.method !== 'GET' || !isCacheable(new URL(e.request.url))) return;
   e.respondWith(
     fetch(e.request)
       .then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy)).catch(()=>{});
+        if (res.status === 200) {
+          const copy = res.clone();
+          e.waitUntil(caches.open(CACHE).then(c => c.put(e.request, copy)).catch(()=>{}));
+        }
         return res;
       })
       .catch(() => caches.match(e.request))
